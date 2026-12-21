@@ -15,9 +15,9 @@ four [RepriseOS](https://github.com/RepriseOS/extensions) extensions ported to R
 | [Bass Enhancement](#bass-enhancement) | Fuller bass, clearer mids, five strengths | Tested on hardware |
 | [Sleep Timer](#sleep-timer) | Apple's sleep timer from Now Playing's menu | Tested on hardware |
 | [No Standby Clock](#no-standby-clock) | Keeps Now Playing instead of the big standby clock | Tested on hardware |
-| [Software Hold](#software-hold) | Hold Play/Pause to lock the click wheel, for a broken Hold switch | **New, not yet tested on hardware** |
-| [Video Resume](#video-resume) | Movies and TV episodes continue where you stopped | **New, not yet tested on hardware** |
-| [Lyrics+](#lyrics) | RevisionOS Lyrics with a timing nudge per song | **New, not yet tested on hardware** |
+| [Software Hold](#software-hold) | Hold Play/Pause to lock the click wheel, for a broken Hold switch | Tested on hardware |
+| [Video Resume](#video-resume) | Movies and TV episodes continue where you stopped | Tested on hardware |
+| [Lyrics+](#lyrics) | RevisionOS Lyrics with a timing nudge per song | Tested on hardware |
 | [Music Recap](#music-recap) | Your listening stats every December | **Port, latest changes not yet tested on hardware** |
 
 ## Installing
