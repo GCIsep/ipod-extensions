@@ -24,8 +24,12 @@ MANIFESTS = {
     "lyrics-plus": "source/own/lyrics-plus/manifest.toml",
     "video-resume": "source/own/video-resume/manifest.toml",
     "music-recap": "source/ports/music-recap/manifest.revisionos.toml",
+    "sleep-music": "source/own/sleep-music/manifest.toml",
+    "song-stats": "source/own/song-stats/manifest.toml",
 }
 CHANGELOG = {   # what's new in the current version, shown by Revision Manager
+    "sleep-music": "First version: Sleep Music in the main menu plays the Minecraft playlist shuffled and on repeat, no stopping (the PC sync sends the playlist; until then, the songs of its six artists).",
+    "song-stats": "First version: Now Playing's album line also shows the play count, rating and when you last played the song.",
     "surround": "0.2.1: rebuilt with the editor fix from Bass Enhancement 0.2.1 (no change you can hear or see).",
     "bass-enhancement": "0.2.1: a short Menu press now leaves the Bass Enhancement screen (before, only holding Menu did).",
     "sleep-timer": "Ported from RepriseOS Sleep Timer 0.2.0 to RevisionOS API 1.80; minutes left on the Off row (no status-bar indicators in 1.80).",
@@ -50,6 +54,9 @@ if a.public:
 REPO = "GCIsep/ipod-extensions" if a.public else "Gameclash/ipod-extensions"
 SOURCE = "https://github.com/GCIsep/ipod-extensions" if a.public else f"{base}/source.zip"
 
+PUBLIC_SKIP = {"genius",          # needs our PC side, which isn't published
+               "sleep-music",     # our playlist and PC sync
+               "song-stats"}      # until it's tested on hardware
 old = {}
 if (HERE / "catalog.json").exists():
     old = {e["id"]: e for e in json.loads((HERE / "catalog.json").read_text(encoding="utf-8")).get("extensions", [])}
@@ -57,8 +64,8 @@ today = datetime.date.today().isoformat()
 exts, news = [], []
 for rvx in sorted((HERE / "Extensions").glob("*.rvx")):
     ext_id = rvx.stem
-    if a.public and ext_id == "genius":
-        continue                            # needs our PC side, which isn't published
+    if a.public and ext_id in PUBLIC_SKIP:
+        continue
     man = tomllib.loads((HERE / MANIFESTS[ext_id]).read_text(encoding="utf-8"))
     data = rvx.read_bytes()
     rel = f"Extensions/{rvx.name}"

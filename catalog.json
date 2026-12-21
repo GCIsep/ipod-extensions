@@ -8,14 +8,7 @@
  "branch": "main",
  "backbone_disclaimer": "Built for RevisionOS 1.80 (API 1.x). Turn new extensions on in Settings > Extensions. If one misbehaves, hold Previous at boot to start with extensions off.",
  "custom_build_notice": "",
- "whats_new": [
-  {
-   "id": "music-recap",
-   "title": "Music Recap 0.2.7-rv",
-   "summary": "0.2.7-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the iPod's Play Counts file; stops caching before the iPod runs out of memory.",
-   "version": "0.2.7-rv"
-  }
- ],
+ "whats_new": [],
  "categories": [
   {
    "id": "audio",
