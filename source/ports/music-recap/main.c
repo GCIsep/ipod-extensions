@@ -486,7 +486,9 @@ static void opened(const struct rv_context *ctx)
         pixels = rv_canvas_bmap(current, WIDTH, HEIGHT);
 }
 
-/* (RevisionOS port) the sleep artists from the data folder's sleep.txt (none when it is missing) */
+#ifdef RECAP_SLEEP_ARTISTS
+/* (RevisionOS port) the sleep artists from the data folder's sleep.txt (C418 when it is missing); only in builds
+ * with -DRECAP_SLEEP_ARTISTS (our own catalog), not in the public one */
 static void read_sleep_artists(void)
 {
     char text[512];
@@ -501,6 +503,9 @@ static void read_sleep_artists(void)
         scan_set_sleep_artists("C418\n", 5);  /* no file yet (no PC sync since installing): the default */
     }
 }
+#else
+static void read_sleep_artists(void) {}   /* public build: no sleep artists */
+#endif
 
 static void settled(const struct rv_context *ctx)
 {

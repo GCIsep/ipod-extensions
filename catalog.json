@@ -8,7 +8,14 @@
  "branch": "main",
  "backbone_disclaimer": "Built for RevisionOS 1.80 (API 1.x). Turn new extensions on in Settings > Extensions. If one misbehaves, hold Previous at boot to start with extensions off.",
  "custom_build_notice": "",
- "whats_new": [],
+ "whats_new": [
+  {
+   "id": "music-recap",
+   "title": "Music Recap 0.2.6-rv",
+   "summary": "0.2.6-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the iPod's Play Counts file; stops caching before the iPod runs out of memory.",
+   "version": "0.2.6-rv"
+  }
+ ],
  "categories": [
   {
    "id": "audio",
@@ -117,20 +124,20 @@
    "default_enabled": false,
    "requires_custom_core": false,
    "description": "Explore your music and listening stats every December.",
-   "changelog": "0.2.6-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the iPod's Play Counts file; stops caching before the iPod runs out of memory; sleep artists (C418 by default) are kept out of your totals, top songs and top artists and get their own page, While You Slept. Put your own, one per line, in /Revision/Data/Extensions/music-recap/sleep.txt (an empty file turns it off).",
+   "changelog": "0.2.6-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the iPod's Play Counts file; stops caching before the iPod runs out of memory.",
    "file": "Extensions/music-recap.rvx",
-   "bytes": 24676,
-   "sha256": "b7166f9538360ae008d941e1a3a29ed261441a45967a84c2dcdf62ca2385f958",
+   "bytes": 24504,
+   "sha256": "71d91bba9e3e1eea3c82e59060d847aa0b1e2419b8d351bd64cfa68c63960f56",
    "url": "https://gcisep.github.io/ipod-extensions/Extensions/music-recap.rvx",
    "versions": [
     {
      "version": "0.2.6-rv",
      "date": "2026-12-21",
-     "changelog": "0.2.6-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the iPod's Play Counts file; stops caching before the iPod runs out of memory; sleep artists (C418 by default) are kept out of your totals, top songs and top artists and get their own page, While You Slept. Put your own, one per line, in /Revision/Data/Extensions/music-recap/sleep.txt (an empty file turns it off).",
+     "changelog": "0.2.6-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the iPod's Play Counts file; stops caching before the iPod runs out of memory.",
      "api": "1.80",
      "file": "Extensions/music-recap.rvx",
-     "bytes": 24676,
-     "sha256": "b7166f9538360ae008d941e1a3a29ed261441a45967a84c2dcdf62ca2385f958",
+     "bytes": 24504,
+     "sha256": "71d91bba9e3e1eea3c82e59060d847aa0b1e2419b8d351bd64cfa68c63960f56",
      "url": "https://gcisep.github.io/ipod-extensions/Extensions/music-recap.rvx"
     }
    ],

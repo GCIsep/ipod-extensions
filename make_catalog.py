@@ -39,10 +39,7 @@ CHANGELOG = {   # what's new in the current version, shown by Revision Manager
 
 PUBLIC_CHANGELOG = {   # --public: the same news without our PC sync (not published)
     "music-recap": "0.2.6-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the "
-                   "iPod's Play Counts file; stops caching before the iPod runs out of memory; sleep artists (C418 by "
-                   "default) are kept out of your totals, top songs and top artists and get their own page, While You "
-                   "Slept. Put your own, one per line, in /Revision/Data/Extensions/music-recap/sleep.txt (an empty "
-                   "file turns it off).",
+                   "iPod's Play Counts file; stops caching before the iPod runs out of memory.",
     "video-resume": "First version: movies and TV episodes continue where you stopped them (5 s back); watched to the "
                     "last minute, they start over.",
     "lyrics-plus": "RevisionOS Lyrics 0.3.1 plus a timing nudge: on the lyrics screen hold Select, turn the wheel "

@@ -90,10 +90,6 @@ extension off** while you use this one.
 In **December**, Music Recap appears in the main menu: a few pages about your year on the iPod (plays, top songs,
 top artists, forgotten favourites). *(RepriseOS port.)* Changes in this version:
 - It also counts plays the iPod hasn't merged into its library yet (the `Play Counts` file).
-- **Sleep artists.** Music you fall asleep to can swamp your recap, so its plays are kept out of the totals, top
-  songs and top artists and get a page of their own, *While You Slept*. **C418 is the default.** To choose your own,
-  make a text file `Revision/Data/Extensions/music-recap/sleep.txt` with one artist per line, spelled exactly as in
-  your music's artist tag (capitals don't matter). An empty file turns the feature off.
 - Recap counts all plays the iPod knows about. If your library was rebuilt (a restore, or a sync tool that writes a
   fresh library), the old plays are gone from the iPod and Recap can't see them.
 
