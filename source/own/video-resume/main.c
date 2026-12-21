@@ -11,7 +11,16 @@
  * Continue Watching (0.2.0), in the Videos menu: the videos with a kept position, most recently watched first,
  * with the show and the time left; Select plays one (the resume above then seeks to where it stopped). The
  * library is reached as RevisionOS's iAP2 extension does (App -> browser -> owner -> track data); playback follows
- * the Genius extension. */
+ * the Genius extension.
+ *
+ * Next Episode (0.3.0): in the last 3 minutes of a TV episode that is the last thing in the playing list, the
+ * show's next episode is added after it (as RevisionOS's Playback Queue adds a song at the end), so it plays on.
+ * Next = the same show's episode whose file path comes next in natural order (Folder Sync files episodes as
+ * /TV Shows/<show>/Season N/SnnEnn Title.m4v, so this is season then episode). Not in a shuffled or reversed
+ * list.
+ *
+ * Screen on during video (0.3.0): while a video plays (not paused), the power controller is told of user activity
+ * every 2 s, as a button press would, so the backlight doesn't go off mid-movie. Paused, it goes off as usual. */
 
 #include "osos-2.0.5.h"
 #include "rv_api.h"
@@ -33,6 +42,7 @@
 #define CW_TITLE       64U
 #define CW_DETAIL      64U
 #define WALK_MAX       100000U
+#define POWER_EVENT_USER_ACTIVITY 22U   /* PowerController: user activity (RevisionOS hold-standby-clock) */
 
 struct entry {
     uint32_t hi, lo;   /* persistent id */
@@ -193,6 +203,129 @@ static int is_video(const void *rec)
     return (k & (MediaKind_Movie | MediaKind_TVShow | MediaKind_Rental)) != 0u;
 }
 
+static void *library(void);
+static void copy_text(const struct MediaItem *item, uint32_t slot, char *dst, uint32_t cap);
+
+/* ---------------------------------------------------------------- Next Episode */
+
+#define NEXT_LEAD_MS (3U * 60U * 1000U)
+#define PATH_MAX_LEN 160U
+
+static uint32_t next_hi, next_lo;   /* the episode Next Episode last looked after (once per episode) */
+static uint8_t next_tried;
+
+static char lower(char c)
+{
+    return c >= 'A' && c <= 'Z' ? (char)(c - 'A' + 'a') : c;
+}
+
+/* Natural order, case-insensitive: "Season 2" before "Season 10", "S01E09" before "S01E10". */
+static int natural_cmp(const char *a, const char *b)
+{
+    while (*a && *b) {
+        if (*a >= '0' && *a <= '9' && *b >= '0' && *b <= '9') {
+            while (*a == '0') a++;
+            while (*b == '0') b++;
+            const char *sa = a, *sb = b;
+            while (*a >= '0' && *a <= '9') a++;
+            while (*b >= '0' && *b <= '9') b++;
+            if (a - sa != b - sb)
+                return (int)(a - sa) - (int)(b - sb);
+            for (; sa < a; sa++, sb++)
+                if (*sa != *sb)
+                    return *sa - *sb;
+            continue;
+        }
+        char x = lower(*a), y = lower(*b);
+        if (x != y)
+            return x - y;
+        a++;
+        b++;
+    }
+    return lower(*a) - lower(*b);
+}
+
+/* The show's episode after `cur` (by path), or NULL. Player locked by the caller. */
+static void *find_next_episode(const struct MediaItem *cur, const void *cur_rec)
+{
+    void *td = library();
+    if (!td)
+        return NULL;
+    static char show[64], path[PATH_MAX_LEN], best_path[PATH_MAX_LEN], s[64], p[PATH_MAX_LEN];   /* off the timer's stack */
+    copy_text(cur, MediaItem_show_name_method, show, sizeof show);
+    copy_text(cur, MediaItem_path_method, path, sizeof path);
+    if (!show[0] || !path[0])
+        return NULL;
+    void *best = NULL;
+    best_path[0] = 0;
+    TrackData_AcquireStringCaches(td);
+    _Alignas(4) uint8_t item_buf[MediaItem_bytes];
+    struct MediaItem *item = (struct MediaItem *)item_buf;
+    void *rec = RV_FIELD(td, TrackData_first_record, void *);
+    for (uint32_t steps = 0; rec && steps < WALK_MAX; steps++) {
+        if (RV_FIELD(rec, MediaRecord_track_data, const void *) != td)
+            break;
+        if (rec != cur_rec && (RV_FIELD(rec, MediaRecord_media_kind, uint32_t) & MediaKind_TVShow) &&
+            RV_FIELD(rec, MediaRecord_entries, void *)) {
+            MediaItem_InitFromRecord(item, rec, 0);
+            if (rv_item_valid(item)) {
+                copy_text(item, MediaItem_show_name_method, s, sizeof s);
+                if (!strcmp(s, show)) {
+                    copy_text(item, MediaItem_path_method, p, sizeof p);
+                    if (p[0] && natural_cmp(p, path) > 0 && (!best || natural_cmp(p, best_path) < 0)) {
+                        best = rec;
+                        rv_copy_utf8(best_path, sizeof best_path, p);
+                    }
+                }
+            }
+            MediaItem_Destroy(item);
+        }
+        rec = RV_FIELD(rec, MediaRecord_next, void *);
+    }
+    TrackData_ReleaseStringCaches(td);
+    return best;
+}
+
+/* The playing list, if the current episode is its last entry and the list is a plain one (not shuffled or
+ * reversed): the show's next episode goes after it. Player locked by the caller. */
+static void queue_next_episode(void *player, const struct MediaItem *cur, const void *cur_rec)
+{
+    void *view = (uint8_t *)player + MediaPlayer_playback_view;
+    if (!MediaListView_IsValid(view))
+        return;
+    struct MediaList *list = RV_FIELD(view, MediaListView_list, struct MediaList *);
+    struct MediaEntry *root = list ? RV_FIELD(list, MediaList_root, struct MediaEntry *) : NULL;
+    if (!root || !(RV_FIELD(list, MediaList_flags, uint8_t) & MediaListFlags_PlaybackList) ||
+        (RV_FIELD(list, MediaList_flags, uint8_t) & MediaListFlags_Shuffled) ||
+        (RV_FIELD(list, MediaList_order_flags, uint8_t) & MediaListOrderFlags_Reversed))
+        return;
+    uint32_t n = RV_FIELD(root, MediaEntry_groups, uint32_t);   /* the core keeps the track count here */
+    int32_t index = RV_FIELD(player, MediaPlayer_current_index, int32_t);
+    if (!n || index < 0 || (uint32_t)index + 1U != n)
+        return;                                    /* something already plays after it */
+    struct MediaEntry *last = PlaybackList_GetEntryByIndex(view, index);
+    if (!last || RV_FIELD(last, MediaEntry_parent, struct MediaEntry *) != root)
+        return;
+    void *next = find_next_episode(cur, cur_rec);
+    struct MediaEntry *src = next ? RV_FIELD(next, MediaRecord_entries, struct MediaEntry *) : NULL;
+    if (!src)
+        return;
+    ArtworkSession_Stop((uint8_t *)player + MediaPlayer_artwork_session);
+    void *td = RV_FIELD(list, MediaList_track_data, void *);
+    if (td)
+        TrackData_AcquireStringCaches(td);
+    struct MediaEntry *cursor[2] = {root, last};
+    struct MediaEntry *added = MediaList_CopyEntryAtPosition(src, list, cursor, 0u);
+    if (td)
+        TrackData_ReleaseStringCaches(td);
+    if (RV_FIELD(player, MediaPlayer_current_track, void *))
+        MediaPlayer_RebuildArtwork(player);
+    if (added) {                                   /* the prepared next track and the source's order are stale */
+        MediaPlayer_ClearPreparedTrack(player);
+        Audio_SetPlaybackSource(RV_FIELD(player, MediaPlayer_playback_source, void *));
+    }
+}
+
 static void tick(void *arg)
 {
     (void)arg;
@@ -217,6 +350,14 @@ static void tick(void *arg)
                     lo = RV_FIELD(rec, MediaRecord_persistent_id, uint32_t);
                     hi = RV_FIELD(rec, MediaRecord_persistent_id + 4, uint32_t);
                     pos = MediaPlayer_GetPosition(player);
+                    if ((RV_FIELD(rec, MediaRecord_media_kind, uint32_t) & MediaKind_TVShow) &&
+                        pos + NEXT_LEAD_MS >= dur && pos > 0U &&
+                        (!next_tried || next_hi != hi || next_lo != lo)) {
+                        next_tried = 1;                /* once per episode */
+                        next_hi = hi;
+                        next_lo = lo;
+                        queue_next_episode(player, cur, rec);
+                    }
                 }
             }
         }
@@ -254,6 +395,14 @@ static void tick(void *arg)
     if (player)
         rv_player_unlock(player);
     MediaItem_Destroy(cur);
+
+    /* 0.3.0: keep the screen lit while a video plays (moving on, not paused). On this firmware the backlight went
+     * off mid-movie after the Backlight time; this is what a button press tells the power controller. */
+    if (video && pos != last_pos) {
+        void *pc = PowerController_Get();
+        if (pc)
+            PowerController_PostEvent(pc, POWER_EVENT_USER_ACTIVITY);
+    }
 
     if (!video) {
         if (have_cur && dirty)
@@ -478,6 +627,7 @@ static uint32_t on_disk_mode_exit(const void *next)
         save();
     loaded = 0;
     have_cur = 0;
+    next_tried = 0;                                /* the library was rebuilt: records moved */
     return api->hook_next(next, 0, 0, 0, 0, 0, 0);
 }
 

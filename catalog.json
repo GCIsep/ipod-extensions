@@ -10,10 +10,22 @@
  "custom_build_notice": "",
  "whats_new": [
   {
-   "id": "song-stats",
-   "title": "Song Stats 0.4.6",
-   "summary": "0.4.6: in Now Playing, center-click past Shuffle and the title, artist and album lines show the song's stats (12 plays · 1 h 12 min / Played yesterday / Added 4 Mar 25 · 3 skips); center again, Menu, another song or 15 s brings the song back. Debug logs off.",
-   "version": "0.4.6"
+   "id": "battery-stats",
+   "title": "Battery Stats 0.1.0",
+   "summary": "First version: Settings > Battery shows the charge, about how long it lasts at your drain, the time and charge since unplugged, and the last full charge.",
+   "version": "0.1.0"
+  },
+  {
+   "id": "random-album",
+   "title": "Random Album 0.1.0",
+   "summary": "First version: Random Album in the main menu plays a random album start to finish (no singles, never the same album twice in a row).",
+   "version": "0.1.0"
+  },
+  {
+   "id": "video-resume",
+   "title": "Video Resume 0.3.0",
+   "summary": "0.3.0: Next Episode: near the end of a TV episode that is the last thing playing, the show's next episode is added after it, so it plays on. The screen now stays lit while a video plays (it went dark mid-movie). 0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest first, with the time left. 0.1.0: movies and TV episodes continue where you stopped them (5 s back).",
+   "version": "0.3.0"
   }
  ],
  "categories": [
@@ -69,6 +81,41 @@
      "bytes": 29344,
      "sha256": "d6e627bc1cb2b56337511f44a0fd596a056d908de4bb27c69b78df7325fa60d3",
      "url": "https://gcisep.github.io/ipod-extensions/Extensions/bass-enhancement.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
+   "id": "battery-stats",
+   "name": "Battery Stats",
+   "type": "utility",
+   "version": "0.1.0",
+   "author": "Gameclash",
+   "note": "",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "Settings > Battery: charge, charging state, about how long it lasts at your drain per hour of use, how long since unplugged and how much it used, and the last full charge.",
+   "changelog": "First version: Settings > Battery shows the charge, about how long it lasts at your drain, the time and charge since unplugged, and the last full charge.",
+   "file": "Extensions/battery-stats.rvx",
+   "bytes": 4272,
+   "sha256": "beedc504634bc3595bf1d6a16e8ac321d39986222e2bfe5796a6b9320d33fc33",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/battery-stats.rvx",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "date": "2026-12-21",
+     "changelog": "First version: Settings > Battery shows the charge, about how long it lasts at your drain, the time and charge since unplugged, and the last full charge.",
+     "api": "1.80",
+     "file": "Extensions/battery-stats.rvx",
+     "bytes": 4272,
+     "sha256": "beedc504634bc3595bf1d6a16e8ac321d39986222e2bfe5796a6b9320d33fc33",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/battery-stats.rvx"
     }
    ],
    "source_repo": "GCIsep/ipod-extensions",
@@ -184,6 +231,41 @@
      "bytes": 368,
      "sha256": "18a7154a339f4174de9220fa5df5b1dae86e5ac955cbb630e79cdd8f2413f427",
      "url": "https://gcisep.github.io/ipod-extensions/Extensions/no-standby-clock.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
+   "id": "random-album",
+   "name": "Random Album",
+   "type": "media",
+   "version": "0.1.0",
+   "author": "Gameclash",
+   "note": "",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "One button in the main menu that picks an album at random and plays it start to finish, in track order. Singles are passed over, and the same album never comes up twice in a row.",
+   "changelog": "First version: Random Album in the main menu plays a random album start to finish (no singles, never the same album twice in a row).",
+   "file": "Extensions/random-album.rvx",
+   "bytes": 1952,
+   "sha256": "228615850ee769a174d80c9b20989373187883ceef2f8b735eeb6c6e404ff3f2",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/random-album.rvx",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "date": "2026-12-21",
+     "changelog": "First version: Random Album in the main menu plays a random album start to finish (no singles, never the same album twice in a row).",
+     "api": "1.80",
+     "file": "Extensions/random-album.rvx",
+     "bytes": 1952,
+     "sha256": "228615850ee769a174d80c9b20989373187883ceef2f8b735eeb6c6e404ff3f2",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/random-album.rvx"
     }
    ],
    "source_repo": "GCIsep/ipod-extensions",
@@ -343,7 +425,7 @@
    "id": "video-resume",
    "name": "Video Resume",
    "type": "media",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "author": "Gameclash",
    "note": "",
    "stability": "beta",
@@ -353,13 +435,23 @@
    "api": "1.80",
    "default_enabled": false,
    "requires_custom_core": false,
-   "description": "Movies and TV episodes continue where you stopped them (5 s back), and Videos > Continue Watching lists the ones you stopped halfway. Watched to the end: the next play starts over.",
-   "changelog": "0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest first, with the time left; Select plays one from where you stopped (new, not yet tested on hardware). 0.1.0: movies and TV episodes continue where you stopped them (5 s back).",
+   "description": "Movies and TV episodes continue where you stopped them (5 s back), and Videos > Continue Watching lists the ones you stopped halfway. Watched to the end: the next play starts over. Next Episode: a TV episode that ends plays the show's next one, and the screen stays lit while a video plays.",
+   "changelog": "0.3.0: Next Episode: near the end of a TV episode that is the last thing playing, the show's next episode is added after it, so it plays on. The screen now stays lit while a video plays (it went dark mid-movie). 0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest first, with the time left. 0.1.0: movies and TV episodes continue where you stopped them (5 s back).",
    "file": "Extensions/video-resume.rvx",
-   "bytes": 4952,
-   "sha256": "f3d948fde8784dbb24ed3708ebafd3ab4b136a119013b90cca21900baa2cc859",
+   "bytes": 6008,
+   "sha256": "b86a092f636ea5d517a8162a09f8e304ab2f5908182f110fa75e5771cdf10f6d",
    "url": "https://gcisep.github.io/ipod-extensions/Extensions/video-resume.rvx",
    "versions": [
+    {
+     "version": "0.3.0",
+     "date": "2026-12-21",
+     "changelog": "0.3.0: Next Episode: near the end of a TV episode that is the last thing playing, the show's next episode is added after it, so it plays on. The screen now stays lit while a video plays (it went dark mid-movie). 0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest first, with the time left. 0.1.0: movies and TV episodes continue where you stopped them (5 s back).",
+     "api": "1.80",
+     "file": "Extensions/video-resume.rvx",
+     "bytes": 6008,
+     "sha256": "b86a092f636ea5d517a8162a09f8e304ab2f5908182f110fa75e5771cdf10f6d",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/video-resume.rvx"
+    },
     {
      "version": "0.2.0",
      "date": "2026-12-21",

@@ -1,0 +1,13 @@
+id = "random-album"
+name = "Random Album"
+description = "One button in the main menu that picks an album at random and plays it start to finish, in track order. Singles are passed over, and the same album never comes up twice in a row."
+version = "0.1.0"
+author = "Gameclash"
+license = "GPL-3.0-only"
+api = "1.80"
+stability = "beta"
+type = "media"
+
+[[module]]
+name = "main"
+trigger = "always"

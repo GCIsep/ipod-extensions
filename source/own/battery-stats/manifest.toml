@@ -1,0 +1,13 @@
+id = "battery-stats"
+name = "Battery Stats"
+description = "Settings > Battery: charge, charging state, about how long it lasts at your drain per hour of use, how long since unplugged and how much it used, and the last full charge."
+version = "0.1.0"
+author = "Gameclash"
+license = "GPL-3.0-only"
+api = "1.80"
+stability = "beta"
+type = "utility"
+
+[[module]]
+name = "main"
+trigger = "always"

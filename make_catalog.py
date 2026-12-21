@@ -26,6 +26,11 @@ MANIFESTS = {
     "music-recap": "source/ports/music-recap/manifest.revisionos.toml",
     "sleep-music": "source/own/sleep-music/manifest.toml",
     "song-stats": "source/own/song-stats/manifest.toml",
+    "random-album": "source/own/random-album/manifest.toml",
+    "smart-ratings": "source/own/smart-ratings/manifest.toml",
+    "long-resume": "source/own/long-resume/manifest.toml",
+    "battery-stats": "source/own/battery-stats/manifest.toml",
+    "playlist-add": "source/own/playlist-add/manifest.toml",
 }
 CHANGELOG = {   # what's new in the current version, shown by Revision Manager
     "sleep-music": "First version: Sleep Music in the main menu plays the Minecraft playlist shuffled and on repeat, no stopping (the PC sync sends the playlist; until then, the songs of its six artists).",
@@ -36,7 +41,12 @@ CHANGELOG = {   # what's new in the current version, shown by Revision Manager
     "genius": "Genius playlists and Genius Mixes from your own library, built on the PC.",
     "no-standby-clock": "Keeps Now Playing instead of the standby clock while music plays.",
     "music-recap": "0.2.7-rv: the Minecraft playlist's artists (C418, Lena Raine, Aaron Cherof, Amos Roddy, Kumi Tanioka, fingerspit) are the sleep artists; While You Slept counts them together. 0.2.6-rv: a default sleep list until the PC sync sends one. 0.2.5-rv: sleep artists are kept out of your totals, top songs and top artists and get their own page, While You Slept (the PC sync writes the list); fixes a crash (it could use up the iPod's memory); counts the plays waiting in the iPod's Play Counts file too.",
-    "video-resume": "0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest first, with the time left; Select plays one from where you stopped. Positions also go to Jellyfin at the next PC sync.",
+    "video-resume": "0.3.0: Next Episode: near the end of a TV episode that is the last thing playing, the show's next episode is added after it, so it plays on. The screen now stays lit while a video plays (it went dark mid-movie). 0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest first, with the time left; Select plays one from where you stopped. Positions also go to Jellyfin at the next PC sync.",
+    "random-album": "First version: Random Album in the main menu plays a random album start to finish (no singles, never the same album twice in a row).",
+    "smart-ratings": "First version: Settings > Smart Ratings. Skip 1-Star in Shuffle, and Rate from Plays & Skips (3 skips: a star down, 5 plays: a star up, between 2 and 4 stars). Recent Changes lists what it did.",
+    "playlist-add": "First version: hold Select on a song > Add to Playlist, pick a playlist (again to cancel); the PC sync adds it to the Navidrome playlist. Music > Playlist Requests lists what's waiting (Select cancels or restores) and what the last sync did.",
+    "long-resume": "First version: music tracks of 20 minutes or more continue where you stopped them.",
+    "battery-stats": "First version: Settings > Battery shows the charge, about how long it lasts at your drain, the time and charge since unplugged, and the last full charge.",
     "lyrics-plus": "RevisionOS Lyrics 0.3.1 plus a timing nudge: on the lyrics screen hold Select, turn the wheel (0.1 s steps), press Select to save. Saved per song; the PC sync writes it into the .lrc. Turn the stock Lyrics off.",
     "soft-hold": "0.1.1: fixes a crash when Play/Pause was held while the iPod was leaving disk mode (it now waits until the screens are back). 0.1.0: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
 }
@@ -44,9 +54,11 @@ CHANGELOG = {   # what's new in the current version, shown by Revision Manager
 PUBLIC_CHANGELOG = {   # --public: the same news without our PC sync (not published)
     "music-recap": "0.2.7-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the "
                    "iPod's Play Counts file; stops caching before the iPod runs out of memory.",
-    "video-resume": "0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest "
-                    "first, with the time left; Select plays one from where you stopped (new, not yet tested on "
-                    "hardware). 0.1.0: movies and TV episodes continue where you stopped them (5 s back).",
+    "video-resume": "0.3.0: Next Episode: near the end of a TV episode that is the last thing playing, the show's "
+                    "next episode is added after it, so it plays on. The screen now stays lit while a video plays "
+                    "(it went dark mid-movie). 0.2.0: Videos > Continue Watching lists the movies and episodes you "
+                    "stopped halfway, newest first, with the time left. 0.1.0: movies and TV episodes continue where "
+                    "you stopped them (5 s back).",
     "lyrics-plus": "RevisionOS Lyrics 0.3.1 plus a timing nudge: on the lyrics screen hold Select, turn the wheel "
                    "(0.1 s steps), press Select to save. Saved per song on the iPod. Turn the stock Lyrics off.",
 }
@@ -56,7 +68,9 @@ REPO = "GCIsep/ipod-extensions" if a.public else "Gameclash/ipod-extensions"
 SOURCE = "https://github.com/GCIsep/ipod-extensions" if a.public else f"{base}/source.zip"
 
 PUBLIC_SKIP = {"genius",          # needs our PC side, which isn't published
-               "sleep-music"}     # our playlist and PC sync
+               "sleep-music",     # our playlist and PC sync
+               "smart-ratings", "long-resume",   # until tested on the iPod
+               "playlist-add"}    # needs our PC sync
 old = {}
 if (HERE / "catalog.json").exists():
     old = {e["id"]: e for e in json.loads((HERE / "catalog.json").read_text(encoding="utf-8")).get("extensions", [])}

@@ -16,9 +16,11 @@ four [RepriseOS](https://github.com/RepriseOS/extensions) extensions ported to R
 | [Sleep Timer](#sleep-timer) | Apple's sleep timer from Now Playing's menu | Tested on hardware |
 | [No Standby Clock](#no-standby-clock) | Keeps Now Playing instead of the big standby clock | Tested on hardware |
 | [Software Hold](#software-hold) | Hold Play/Pause to lock the click wheel, for a broken Hold switch | Tested on hardware |
-| [Video Resume](#video-resume) | Movies and TV episodes continue where you stopped, plus a Continue Watching list | Tested on hardware (Continue Watching: **new, not yet tested**) |
+| [Video Resume](#video-resume) | Movies and TV episodes continue where you stopped, a Continue Watching list, Next Episode, and the screen stays lit during video | Tested on hardware |
 | [Lyrics+](#lyrics) | RevisionOS Lyrics with a timing nudge per song | Tested on hardware |
 | [Song Stats](#song-stats) | Plays, last played, date added and skips, right in Now Playing | Tested on hardware |
+| [Random Album](#random-album) | One button that plays a random album start to finish | Tested on hardware |
+| [Battery Stats](#battery-stats) | Charge, time left, drain and last full charge in Settings | Tested on hardware |
 | [Music Recap](#music-recap) | Your listening stats every December | **Port, latest changes not yet tested on hardware** |
 
 ## Installing
@@ -82,6 +84,13 @@ music videos and podcasts are left alone.
 **Continue Watching** (Videos menu): the videos you stopped halfway, most recently watched first, with the
 show and the time left. Select one and it plays from where you stopped.
 
+**Next Episode**: in the last 3 minutes of a TV episode that's the last thing playing, the show's next episode is
+added after it, so it plays on (and resumes, if you'd started it). "Next" goes by the episode files' paths in natural
+order, so `Season 2` comes before `Season 10` and `S01E09` before `S01E10`. Not in a shuffled list.
+
+**Screen stays lit**: while a video plays (not paused), the iPod is told a button was pressed every 2 seconds, so the
+backlight doesn't go off mid-movie. Paused, it turns off at your Backlight setting as usual.
+
 ### Lyrics+
 RevisionOS's Lyrics extension (0.3.1) plus a way to fix lyrics that are early or late. **Turn the stock Lyrics
 extension off** while you use this one.
@@ -103,6 +112,27 @@ Added 4 Mar 25 · 3 skips
 Press Select again (or Menu, or change song) to get the song's lines back; they also come back by themselves after
 15 seconds. Music only. It learns which line is which from a song whose title, artist and album all differ, so on the
 very first song after a restart it may need one more song before it works.
+
+### Random Album
+A **Random Album** row in the main menu (near Playlists): it picks an album at random and plays it from its first
+track to its last (disc, then track number), then opens Now Playing. Albums of fewer than 4 songs (singles) are passed
+over while there are others, and the same album doesn't come up twice in a row. It starts from a random song, so longer
+albums come up a little more often.
+
+### Battery Stats
+**Settings > Battery** (after About):
+
+```
+73%                        On battery
+About 9 h left             at 3.1% per hour of use
+Unplugged 5 h 20 min ago   used 18%, awake 2 h 10 min
+Last full charge           21 Dec, 14:05
+```
+
+The charge is read once a minute the way RevisionOS's Battery Percentage reads it. The drain counts only the minutes
+the iPod is awake on battery (asleep it uses almost nothing), so "time left" means time of use. The estimate appears
+after about 15 minutes of use since unplugging. Kept in `Revision/Data/Extensions/battery-stats/state.bin`, so a
+restart doesn't lose it.
 
 ### Music Recap
 In **December**, Music Recap appears in the main menu: a few pages about your year on the iPod (plays, top songs,
