@@ -387,4 +387,8 @@ assert "Night" not in text.split("WHILE YOU SLEPT")[0], text          # not in t
 assert "YOUR TOP ARTIST | Band 1 | 69 plays" in text, text            # C418 is not the top artist
 r = subprocess.run([sys.argv[1]], input=night, capture_output=True)
 assert r.returncode == 0 and "WHILE YOU SLEPT" not in r.stdout.decode()
+several = library(*[song(f"Night {i}", 300 + i, artist="C418") for i in range(2)], song("Pigstep", 50, artist="Lena Raine"),
+                   *[song(f"Day {i}", 20 + i, artist=f"Band {i % 2}") for i in range(6)])
+r = subprocess.run([sys.argv[1]], input=several, capture_output=True, env=dict(os.environ, SLEEP="C418\nlena raine\n"))
+assert r.returncode == 0 and "651 plays | by 2 artists, across 3 songs." in r.stdout.decode(), r.stdout.decode()
 print("sleep artist checks passed")

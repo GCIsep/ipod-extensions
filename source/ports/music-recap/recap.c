@@ -443,8 +443,11 @@ static void slept(struct scan *s, struct recap *r)
         return;
     struct story *p = page(r, "WHILE YOU SLEPT", 234, 0, s->sleep_top.id);
     FORMAT(p->headline, "%u plays", s->sleep_plays);
-    FORMAT(p->line1, "of %s, across %u song%s.", s->sleep_artist ? s->sleep_artist->name : "sleep music",
-           s->sleep_songs, s->sleep_songs == 1 ? "" : "s");
+    if (s->sleep_artists > 1)
+        FORMAT(p->line1, "by %u artists, across %u songs.", s->sleep_artists, s->sleep_songs);
+    else
+        FORMAT(p->line1, "of %s, across %u song%s.", s->sleep_artist ? s->sleep_artist->name : "sleep music",
+               s->sleep_songs, s->sleep_songs == 1 ? "" : "s");
     COPY(p->line2, "Kept out of the rest. Sweet dreams.");
 }
 

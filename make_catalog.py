@@ -31,14 +31,14 @@ CHANGELOG = {   # what's new in the current version, shown by Revision Manager
     "sleep-timer": "Ported from RepriseOS Sleep Timer 0.2.0 to RevisionOS API 1.80; minutes left on the Off row (no status-bar indicators in 1.80).",
     "genius": "Genius playlists and Genius Mixes from your own library, built on the PC.",
     "no-standby-clock": "Keeps Now Playing instead of the standby clock while music plays.",
-    "music-recap": "0.2.6-rv: C418 is the default sleep artist until the PC sync sends a list. 0.2.5-rv: sleep artists are kept out of your totals, top songs and top artists and get their own page, While You Slept (the PC sync writes the list); fixes a crash (it could use up the iPod's memory); counts the plays waiting in the iPod's Play Counts file too.",
+    "music-recap": "0.2.7-rv: the Minecraft playlist's artists (C418, Lena Raine, Aaron Cherof, Amos Roddy, Kumi Tanioka, fingerspit) are the sleep artists; While You Slept counts them together. 0.2.6-rv: a default sleep list until the PC sync sends one. 0.2.5-rv: sleep artists are kept out of your totals, top songs and top artists and get their own page, While You Slept (the PC sync writes the list); fixes a crash (it could use up the iPod's memory); counts the plays waiting in the iPod's Play Counts file too.",
     "video-resume": "First version: movies and TV episodes continue where you stopped them (5 s back); watched to the last minute, they start over. Positions also go to Jellyfin at the next PC sync.",
     "lyrics-plus": "RevisionOS Lyrics 0.3.1 plus a timing nudge: on the lyrics screen hold Select, turn the wheel (0.1 s steps), press Select to save. Saved per song; the PC sync writes it into the .lrc. Turn the stock Lyrics off.",
     "soft-hold": "First version: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
 }
 
 PUBLIC_CHANGELOG = {   # --public: the same news without our PC sync (not published)
-    "music-recap": "0.2.6-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the "
+    "music-recap": "0.2.7-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the "
                    "iPod's Play Counts file; stops caching before the iPod runs out of memory.",
     "video-resume": "First version: movies and TV episodes continue where you stopped them (5 s back); watched to the "
                     "last minute, they start over.",

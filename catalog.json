@@ -11,9 +11,9 @@
  "whats_new": [
   {
    "id": "music-recap",
-   "title": "Music Recap 0.2.6-rv",
-   "summary": "0.2.6-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the iPod's Play Counts file; stops caching before the iPod runs out of memory.",
-   "version": "0.2.6-rv"
+   "title": "Music Recap 0.2.7-rv",
+   "summary": "0.2.7-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the iPod's Play Counts file; stops caching before the iPod runs out of memory.",
+   "version": "0.2.7-rv"
   }
  ],
  "categories": [
@@ -113,7 +113,7 @@
    "id": "music-recap",
    "name": "Music Recap",
    "type": "media",
-   "version": "0.2.6-rv",
+   "version": "0.2.7-rv",
    "author": "RepriseOS contributors",
    "note": "Ported from RepriseOS extensions (github.com/RepriseOS/extensions)",
    "stability": "beta",
@@ -124,12 +124,22 @@
    "default_enabled": false,
    "requires_custom_core": false,
    "description": "Explore your music and listening stats every December.",
-   "changelog": "0.2.6-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the iPod's Play Counts file; stops caching before the iPod runs out of memory.",
+   "changelog": "0.2.7-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the iPod's Play Counts file; stops caching before the iPod runs out of memory.",
    "file": "Extensions/music-recap.rvx",
-   "bytes": 24504,
-   "sha256": "71d91bba9e3e1eea3c82e59060d847aa0b1e2419b8d351bd64cfa68c63960f56",
+   "bytes": 24596,
+   "sha256": "1bba622eda35d41b701c6f5fa8da883a072c1d6242e94d615f31a84cf492cb04",
    "url": "https://gcisep.github.io/ipod-extensions/Extensions/music-recap.rvx",
    "versions": [
+    {
+     "version": "0.2.7-rv",
+     "date": "2026-12-21",
+     "changelog": "0.2.7-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the iPod's Play Counts file; stops caching before the iPod runs out of memory.",
+     "api": "1.80",
+     "file": "Extensions/music-recap.rvx",
+     "bytes": 24596,
+     "sha256": "1bba622eda35d41b701c6f5fa8da883a072c1d6242e94d615f31a84cf492cb04",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/music-recap.rvx"
+    },
     {
      "version": "0.2.6-rv",
      "date": "2026-12-21",

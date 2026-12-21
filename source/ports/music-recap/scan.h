@@ -42,7 +42,7 @@ struct scan {
     struct song top[CHOICES], skipped, forgotten[3], first;
     unsigned years[YEAR_LIMIT - FIRST_YEAR];
     /* (RevisionOS port) the sleep artists' plays, kept apart */
-    unsigned sleep_plays, sleep_songs;
+    unsigned sleep_plays, sleep_songs, sleep_artists;
     struct song sleep_top;
     struct artist *sleep_artist;
     struct song decades[(YEAR_LIMIT - FIRST_YEAR) / 10];

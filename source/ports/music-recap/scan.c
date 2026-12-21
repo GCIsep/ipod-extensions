@@ -278,6 +278,8 @@ static int track(struct scan *s)
     if (song.artist && song.artist->sleep) {    /* (RevisionOS port) a sleep artist: its own page only */
         s->sleep_plays = sum(s->sleep_plays, song.plays);
         s->sleep_songs++;
+        if (!song.artist->songs++)
+            s->sleep_artists++;
         if (!s->sleep_artist)
             s->sleep_artist = song.artist;
         if (song.plays > s->sleep_top.plays)

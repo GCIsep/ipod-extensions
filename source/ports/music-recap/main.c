@@ -487,7 +487,7 @@ static void opened(const struct rv_context *ctx)
 }
 
 #ifdef RECAP_SLEEP_ARTISTS
-/* (RevisionOS port) the sleep artists from the data folder's sleep.txt (C418 when it is missing); only in builds
+/* (RevisionOS port) the sleep artists from the data folder's sleep.txt (the Minecraft playlist's artists when it is missing); only in builds
  * with -DRECAP_SLEEP_ARTISTS (our own catalog), not in the public one */
 static void read_sleep_artists(void)
 {
@@ -500,7 +500,9 @@ static void read_sleep_artists(void)
         rv_compat_api->file_close(self, f);
         scan_set_sleep_artists(text, got);  /* an empty file: no sleep artists */
     } else {
-        scan_set_sleep_artists("C418\n", 5);  /* no file yet (no PC sync since installing): the default */
+        /* no file yet (no PC sync since installing): the Minecraft playlist's artists */
+        static const char fallback[] = "C418\nLena Raine\nAaron Cherof\nAmos Roddy\nKumi Tanioka\nfingerspit\n";
+        scan_set_sleep_artists(fallback, sizeof fallback - 1);
     }
 }
 #else
