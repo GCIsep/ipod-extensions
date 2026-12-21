@@ -29,7 +29,7 @@ MANIFESTS = {
 }
 CHANGELOG = {   # what's new in the current version, shown by Revision Manager
     "sleep-music": "First version: Sleep Music in the main menu plays the Minecraft playlist shuffled and on repeat, no stopping (the PC sync sends the playlist; until then, the songs of its six artists).",
-    "song-stats": "First version: Now Playing's album line also shows the play count, rating and when you last played the song.",
+    "song-stats": "0.4.6: in Now Playing, center-click past Shuffle and the title, artist and album lines show the song's stats (12 plays · 1 h 12 min / Played yesterday / Added 4 Mar 25 · 3 skips); center again, Menu, another song or 15 s brings the song back. Debug logs off.",
     "surround": "0.2.1: rebuilt with the editor fix from Bass Enhancement 0.2.1 (no change you can hear or see).",
     "bass-enhancement": "0.2.1: a short Menu press now leaves the Bass Enhancement screen (before, only holding Menu did).",
     "sleep-timer": "Ported from RepriseOS Sleep Timer 0.2.0 to RevisionOS API 1.80; minutes left on the Off row (no status-bar indicators in 1.80).",
@@ -56,8 +56,7 @@ REPO = "GCIsep/ipod-extensions" if a.public else "Gameclash/ipod-extensions"
 SOURCE = "https://github.com/GCIsep/ipod-extensions" if a.public else f"{base}/source.zip"
 
 PUBLIC_SKIP = {"genius",          # needs our PC side, which isn't published
-               "sleep-music",     # our playlist and PC sync
-               "song-stats"}      # until it's tested on hardware
+               "sleep-music"}     # our playlist and PC sync
 old = {}
 if (HERE / "catalog.json").exists():
     old = {e["id"]: e for e in json.loads((HERE / "catalog.json").read_text(encoding="utf-8")).get("extensions", [])}

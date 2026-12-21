@@ -10,10 +10,10 @@
  "custom_build_notice": "",
  "whats_new": [
   {
-   "id": "video-resume",
-   "title": "Video Resume 0.2.0",
-   "summary": "0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest first, with the time left; Select plays one from where you stopped (new, not yet tested on hardware). 0.1.0: movies and TV episodes continue where you stopped them (5 s back).",
-   "version": "0.2.0"
+   "id": "song-stats",
+   "title": "Song Stats 0.4.6",
+   "summary": "0.4.6: in Now Playing, center-click past Shuffle and the title, artist and album lines show the song's stats (12 plays · 1 h 12 min / Played yesterday / Added 4 Mar 25 · 3 skips); center again, Menu, another song or 15 s brings the song back. Debug logs off.",
+   "version": "0.4.6"
   }
  ],
  "categories": [
@@ -264,6 +264,41 @@
      "bytes": 1556,
      "sha256": "73a92a67238d94cdbf5b45ad829d141dd831b43fc98c8a8669c7149161e53000",
      "url": "https://gcisep.github.io/ipod-extensions/Extensions/soft-hold.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
+   "id": "song-stats",
+   "name": "Song Stats",
+   "type": "media",
+   "version": "0.4.6",
+   "author": "Gameclash",
+   "note": "",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "Center-click past the Shuffle page in Now Playing and the title, artist and album lines show the song's stats instead: plays and listening time, when you last played it, when it was added and how often you skipped it. Center again to go back.",
+   "changelog": "0.4.6: in Now Playing, center-click past Shuffle and the title, artist and album lines show the song's stats (12 plays · 1 h 12 min / Played yesterday / Added 4 Mar 25 · 3 skips); center again, Menu, another song or 15 s brings the song back. Debug logs off.",
+   "file": "Extensions/song-stats.rvx",
+   "bytes": 4868,
+   "sha256": "d26ec11dea204e9c98614a6feae74e85a87f12cecca69c135b466b4440e714cc",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/song-stats.rvx",
+   "versions": [
+    {
+     "version": "0.4.6",
+     "date": "2026-12-21",
+     "changelog": "0.4.6: in Now Playing, center-click past Shuffle and the title, artist and album lines show the song's stats (12 plays · 1 h 12 min / Played yesterday / Added 4 Mar 25 · 3 skips); center again, Menu, another song or 15 s brings the song back. Debug logs off.",
+     "api": "1.80",
+     "file": "Extensions/song-stats.rvx",
+     "bytes": 4868,
+     "sha256": "d26ec11dea204e9c98614a6feae74e85a87f12cecca69c135b466b4440e714cc",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/song-stats.rvx"
     }
    ],
    "source_repo": "GCIsep/ipod-extensions",

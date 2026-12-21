@@ -18,6 +18,7 @@ four [RepriseOS](https://github.com/RepriseOS/extensions) extensions ported to R
 | [Software Hold](#software-hold) | Hold Play/Pause to lock the click wheel, for a broken Hold switch | Tested on hardware |
 | [Video Resume](#video-resume) | Movies and TV episodes continue where you stopped, plus a Continue Watching list | Tested on hardware (Continue Watching: **new, not yet tested**) |
 | [Lyrics+](#lyrics) | RevisionOS Lyrics with a timing nudge per song | Tested on hardware |
+| [Song Stats](#song-stats) | Plays, last played, date added and skips, right in Now Playing | Tested on hardware |
 | [Music Recap](#music-recap) | Your listening stats every December | **Port, latest changes not yet tested on hardware** |
 
 ## Installing
@@ -88,6 +89,20 @@ extension off** while you use this one.
 2. **Turn the wheel** to move the lyrics earlier or later, in 0.1 s steps.
 3. **Press Select** to save. It's remembered for that song (in
    `Revision/Data/Extensions/lyrics-plus/offsets.txt`).
+
+### Song Stats
+In Now Playing, keep pressing **Select** through the pages (scrubber, rating, shuffle). One more press after the
+**Shuffle** page and the title, artist and album lines show the song's stats instead:
+
+```
+12 plays · 1 h 12 min
+Played yesterday
+Added 4 Mar 25 · 3 skips
+```
+
+Press Select again (or Menu, or change song) to get the song's lines back; they also come back by themselves after
+15 seconds. Music only. It learns which line is which from a song whose title, artist and album all differ, so on the
+very first song after a restart it may need one more song before it works.
 
 ### Music Recap
 In **December**, Music Recap appears in the main menu: a few pages about your year on the iPod (plays, top songs,

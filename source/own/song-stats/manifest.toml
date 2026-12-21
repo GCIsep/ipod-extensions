@@ -1,0 +1,13 @@
+id = "song-stats"
+name = "Song Stats"
+description = "Center-click past the Shuffle page in Now Playing and the title, artist and album lines show the song's stats instead: plays and listening time, when you last played it, when it was added and how often you skipped it. Center again to go back."
+version = "0.4.6"
+author = "Gameclash"
+license = "GPL-3.0-only"
+api = "1.80"
+stability = "beta"
+type = "media"
+
+[[module]]
+name = "main"
+trigger = "always"
