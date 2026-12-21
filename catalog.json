@@ -8,7 +8,14 @@
  "branch": "main",
  "backbone_disclaimer": "Built for RevisionOS 1.80 (API 1.x). Turn new extensions on in Settings > Extensions. If one misbehaves, hold Previous at boot to start with extensions off.",
  "custom_build_notice": "",
- "whats_new": [],
+ "whats_new": [
+  {
+   "id": "soft-hold",
+   "title": "Software Hold 0.1.1",
+   "summary": "0.1.1: fixes a crash when Play/Pause was held while the iPod was leaving disk mode (it now waits until the screens are back). 0.1.0: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
+   "version": "0.1.1"
+  }
+ ],
  "categories": [
   {
    "id": "audio",
@@ -221,7 +228,7 @@
    "id": "soft-hold",
    "name": "Software Hold",
    "type": "customization",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "author": "Gameclash",
    "note": "",
    "stability": "beta",
@@ -232,12 +239,22 @@
    "default_enabled": false,
    "requires_custom_core": false,
    "description": "Hold Play/Pause to lock the click wheel and buttons, hold it again to unlock. For a broken Hold switch. Holding Play/Pause no longer turns the iPod off.",
-   "changelog": "First version: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
+   "changelog": "0.1.1: fixes a crash when Play/Pause was held while the iPod was leaving disk mode (it now waits until the screens are back). 0.1.0: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
    "file": "Extensions/soft-hold.rvx",
-   "bytes": 1556,
-   "sha256": "73a92a67238d94cdbf5b45ad829d141dd831b43fc98c8a8669c7149161e53000",
+   "bytes": 1784,
+   "sha256": "2569f407327d624995e28ddeb2bcb3a9b8dfddfabcdd8d83783d4ed8e93c7ea5",
    "url": "https://gcisep.github.io/ipod-extensions/Extensions/soft-hold.rvx",
    "versions": [
+    {
+     "version": "0.1.1",
+     "date": "2026-12-21",
+     "changelog": "0.1.1: fixes a crash when Play/Pause was held while the iPod was leaving disk mode (it now waits until the screens are back). 0.1.0: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
+     "api": "1.80",
+     "file": "Extensions/soft-hold.rvx",
+     "bytes": 1784,
+     "sha256": "2569f407327d624995e28ddeb2bcb3a9b8dfddfabcdd8d83783d4ed8e93c7ea5",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/soft-hold.rvx"
+    },
     {
      "version": "0.1.0",
      "date": "2026-12-21",

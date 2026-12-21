@@ -8,7 +8,9 @@
  *   - Play/Pause held (event "press and hold"): toggle the lock, and swallow the rest of that press (its repeats,
  *     long hold and release), so it neither pauses nor turns the iPod off.
  *   - While locked: every click-wheel press and wheel turn is swallowed after Apple's filter has had it (so the
- *     screen still lights up), and a short "Locked" screen shows. Remote and headphone buttons still work. */
+ *     screen still lights up), and a short "Locked" screen shows. Remote and headphone buttons still work.
+ *   - In disk mode, while it is being entered, and for SETTLE_MS after leaving it (when Apple pops every screen
+ *     back to the main menu), nothing is toggled or shown: pushing our screen then crashed the iPod (0.1.0). */
 
 #include "osos-2.0.5.h"
 #include "rv_api.h"
@@ -25,8 +27,17 @@ static uint8_t shown;        /* our screen is open */
 static uint8_t message;      /* 1 "Locked", 0 "Unlocked" */
 static uint8_t pending;      /* a show is waiting for its timer (one at a time, however fast the wheel turns) */
 static struct rv_timer *hide_timer;
+static uint8_t settling;     /* just left disk mode: the screens are being rebuilt */
 
 #define SHOW_MS 1500u
+#define SETTLE_MS 3000u
+
+/* Disk mode, entering it, or just out of it (RevisionOS's storage.c checks the same two App flags). */
+static int disk_busy(void)
+{
+    return settling || (App && (RV_FIELD(App, App_in_disk_mode, uint8_t) ||
+                                RV_FIELD(App, App_disk_mode_requested, uint8_t)));
+}
 
 static void hide(void *arg)
 {
@@ -34,7 +45,8 @@ static void hide(void *arg)
     hide_timer = NULL;
     if (shown) {
         shown = 0;
-        api->ui_pop(self);              /* closes only our own screen */
+        if (!disk_busy())
+            api->ui_pop(self);          /* closes only our own screen */
     }
 }
 
@@ -42,6 +54,8 @@ static void show(void *arg)
 {
     (void)arg;
     pending = 0;
+    if (disk_busy())
+        return;
     if (hide_timer) {
         api->timer_stop(self, hide_timer);
         hide_timer = NULL;
@@ -107,8 +121,10 @@ static int is_button_kind(uint32_t kind)
 
 static uint32_t on_filter_event(uintptr_t controller, uintptr_t event, const void *next)
 {
-    if (!event)
+    if (!event || disk_busy()) {
+        eating_play = 0;
         return api->hook_next(next, controller, event, 0, 0, 0, 0);
+    }
     uint32_t kind = RV_FIELD((const void *)event, InputEvent_kind, uint32_t);
     uint32_t key = (RV_FIELD((const void *)event, InputEvent_key, uint32_t) >> 16) & 0xffu;
     int button = is_button_kind(kind);
@@ -143,17 +159,40 @@ static uint32_t on_filter_event(uintptr_t controller, uintptr_t event, const voi
     return api->hook_next(next, controller, event, 0, 0, 0, 0);
 }
 
+static void settled(void *arg)
+{
+    (void)arg;
+    settling = 0;
+}
+
+/* Leaving disk mode: Apple is about to pop every screen back to the main menu. Ours goes with them. */
+static uint32_t on_disk_mode_exit(const void *next)
+{
+    settling = 1;
+    shown = 0;
+    pending = 0;
+    if (hide_timer) {
+        api->timer_stop(self, hide_timer);
+        hide_timer = NULL;
+    }
+    if (!api->timer_start(self, SETTLE_MS, 0, settled, NULL))
+        settling = 0;
+    return api->hook_next(next, 0, 0, 0, 0, 0, 0);
+}
+
 static void on_unload(void)
 {
     locked = 0;
     eating_play = 0;
     pending = 0;
     shown = 0;
+    settling = 0;
     hide_timer = NULL;          /* the core stops a module's timers before it unloads */
 }
 
 static const struct rv_hook hooks[] = {
     RV_HOOK_FILTER(RV_SITE_PowerController_FilterEvent_entry, on_filter_event),
+    RV_HOOK_FILTER(RV_SITE_DiskModeExit_PopToMainScreen_call, on_disk_mode_exit),
 };
 
 static const struct rv_screen screens[] = {
