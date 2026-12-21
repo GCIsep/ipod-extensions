@@ -1,0 +1,13 @@
+id = "lyrics-plus"
+name = "Lyrics+"
+description = "RevisionOS Lyrics with timing nudge: on the lyrics screen hold Select, turn the wheel to shift that song's lyrics earlier or later, press Select to save. Turn the stock Lyrics off."
+version = "0.3.1-nudge.1"
+author = "0xAu (Lyrics), Gameclash (nudge)"
+license = "GPL-3.0-only"
+api = "1.80"
+stability = "beta"
+type = "media"
+
+[[module]]
+name = "main"
+trigger = "always"

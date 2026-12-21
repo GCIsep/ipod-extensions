@@ -1,0 +1,367 @@
+{
+ "schema": 1,
+ "repo": "GCIsep/ipod-extensions",
+ "repo_name": "Gameclash iPod extensions",
+ "repo_description": "RepriseOS extensions ported to RevisionOS 1.80, plus our own.",
+ "maintainer": "Gameclash",
+ "website": "https://gcisep.github.io/ipod-extensions",
+ "branch": "main",
+ "backbone_disclaimer": "Built for RevisionOS 1.80 (API 1.x). Turn new extensions on in Settings > Extensions. If one misbehaves, hold Previous at boot to start with extensions off.",
+ "custom_build_notice": "",
+ "whats_new": [
+  {
+   "id": "bass-enhancement",
+   "title": "Bass Enhancement 0.2.1-rv",
+   "summary": "0.2.1: a short Menu press now leaves the Bass Enhancement screen (before, only holding Menu did).",
+   "version": "0.2.1-rv"
+  },
+  {
+   "id": "lyrics-plus",
+   "title": "Lyrics+ 0.3.1-nudge.1",
+   "summary": "RevisionOS Lyrics 0.3.1 plus a timing nudge: on the lyrics screen hold Select, turn the wheel (0.1 s steps), press Select to save. Saved per song on the iPod. Turn the stock Lyrics off.",
+   "version": "0.3.1-nudge.1"
+  },
+  {
+   "id": "music-recap",
+   "title": "Music Recap 0.2.6-rv",
+   "summary": "0.2.6-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the iPod's Play Counts file; stops caching before the iPod runs out of memory; sleep artists (C418 by default) are kept out of your totals, top songs and top artists and get their own page, While You Slept. Put your own, one per line, in /Revision/Data/Extensions/music-recap/sleep.txt (an empty file turns it off).",
+   "version": "0.2.6-rv"
+  },
+  {
+   "id": "no-standby-clock",
+   "title": "No Standby Clock 1.0.0",
+   "summary": "Keeps Now Playing instead of the standby clock while music plays.",
+   "version": "1.0.0"
+  },
+  {
+   "id": "sleep-timer",
+   "title": "Sleep Timer 0.2.0-rv",
+   "summary": "Ported from RepriseOS Sleep Timer 0.2.0 to RevisionOS API 1.80; minutes left on the Off row (no status-bar indicators in 1.80).",
+   "version": "0.2.0-rv"
+  },
+  {
+   "id": "soft-hold",
+   "title": "Software Hold 0.1.0",
+   "summary": "First version: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
+   "version": "0.1.0"
+  },
+  {
+   "id": "surround",
+   "title": "Surround 0.2.1-rv",
+   "summary": "0.2.1: rebuilt with the editor fix from Bass Enhancement 0.2.1 (no change you can hear or see).",
+   "version": "0.2.1-rv"
+  },
+  {
+   "id": "video-resume",
+   "title": "Video Resume 0.1.0",
+   "summary": "First version: movies and TV episodes continue where you stopped them (5 s back); watched to the last minute, they start over.",
+   "version": "0.1.0"
+  }
+ ],
+ "categories": [
+  {
+   "id": "audio",
+   "label": "Audio",
+   "description": "Sound effects."
+  },
+  {
+   "id": "media",
+   "label": "Media",
+   "description": "Playback and library."
+  },
+  {
+   "id": "customization",
+   "label": "Customization",
+   "description": "Look and behaviour."
+  },
+  {
+   "id": "utility",
+   "label": "Utility",
+   "description": "Conveniences."
+  }
+ ],
+ "extensions": [
+  {
+   "id": "bass-enhancement",
+   "name": "Bass Enhancement",
+   "type": "audio",
+   "version": "0.2.1-rv",
+   "author": "RepriseOS contributors",
+   "note": "Ported from RepriseOS extensions (github.com/RepriseOS/extensions)",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "Fuller bass and clearer mids from five fixed filters, scaled by a strength from 25 to 100 %, with the level held under full scale.",
+   "changelog": "0.2.1: a short Menu press now leaves the Bass Enhancement screen (before, only holding Menu did).",
+   "file": "Extensions/bass-enhancement.rvx",
+   "bytes": 29344,
+   "sha256": "d6e627bc1cb2b56337511f44a0fd596a056d908de4bb27c69b78df7325fa60d3",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/bass-enhancement.rvx",
+   "versions": [
+    {
+     "version": "0.2.1-rv",
+     "date": "2026-12-21",
+     "changelog": "0.2.1: a short Menu press now leaves the Bass Enhancement screen (before, only holding Menu did).",
+     "api": "1.80",
+     "file": "Extensions/bass-enhancement.rvx",
+     "bytes": 29344,
+     "sha256": "d6e627bc1cb2b56337511f44a0fd596a056d908de4bb27c69b78df7325fa60d3",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/bass-enhancement.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
+   "id": "lyrics-plus",
+   "name": "Lyrics+",
+   "type": "media",
+   "version": "0.3.1-nudge.1",
+   "author": "0xAu (Lyrics), Gameclash (nudge)",
+   "note": "",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "RevisionOS Lyrics with timing nudge: on the lyrics screen hold Select, turn the wheel to shift that song's lyrics earlier or later, press Select to save. Turn the stock Lyrics off.",
+   "changelog": "RevisionOS Lyrics 0.3.1 plus a timing nudge: on the lyrics screen hold Select, turn the wheel (0.1 s steps), press Select to save. Saved per song on the iPod. Turn the stock Lyrics off.",
+   "file": "Extensions/lyrics-plus.rvx",
+   "bytes": 13164,
+   "sha256": "57ef3838945e03b2a2975765dc2b1347c95ff1a85a36829d7e43ac6846b509ec",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/lyrics-plus.rvx",
+   "versions": [
+    {
+     "version": "0.3.1-nudge.1",
+     "date": "2026-12-21",
+     "changelog": "RevisionOS Lyrics 0.3.1 plus a timing nudge: on the lyrics screen hold Select, turn the wheel (0.1 s steps), press Select to save. Saved per song on the iPod. Turn the stock Lyrics off.",
+     "api": "1.80",
+     "file": "Extensions/lyrics-plus.rvx",
+     "bytes": 13164,
+     "sha256": "57ef3838945e03b2a2975765dc2b1347c95ff1a85a36829d7e43ac6846b509ec",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/lyrics-plus.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
+   "id": "music-recap",
+   "name": "Music Recap",
+   "type": "media",
+   "version": "0.2.6-rv",
+   "author": "RepriseOS contributors",
+   "note": "Ported from RepriseOS extensions (github.com/RepriseOS/extensions)",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "Explore your music and listening stats every December.",
+   "changelog": "0.2.6-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the iPod's Play Counts file; stops caching before the iPod runs out of memory; sleep artists (C418 by default) are kept out of your totals, top songs and top artists and get their own page, While You Slept. Put your own, one per line, in /Revision/Data/Extensions/music-recap/sleep.txt (an empty file turns it off).",
+   "file": "Extensions/music-recap.rvx",
+   "bytes": 24676,
+   "sha256": "b7166f9538360ae008d941e1a3a29ed261441a45967a84c2dcdf62ca2385f958",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/music-recap.rvx",
+   "versions": [
+    {
+     "version": "0.2.6-rv",
+     "date": "2026-12-21",
+     "changelog": "0.2.6-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the iPod's Play Counts file; stops caching before the iPod runs out of memory; sleep artists (C418 by default) are kept out of your totals, top songs and top artists and get their own page, While You Slept. Put your own, one per line, in /Revision/Data/Extensions/music-recap/sleep.txt (an empty file turns it off).",
+     "api": "1.80",
+     "file": "Extensions/music-recap.rvx",
+     "bytes": 24676,
+     "sha256": "b7166f9538360ae008d941e1a3a29ed261441a45967a84c2dcdf62ca2385f958",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/music-recap.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
+   "id": "no-standby-clock",
+   "name": "No Standby Clock",
+   "type": "customization",
+   "version": "1.0.0",
+   "author": "Gameclash",
+   "note": "",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "Keeps Now Playing on screen (unlit) during playback instead of Apple's big standby clock.",
+   "changelog": "Keeps Now Playing instead of the standby clock while music plays.",
+   "file": "Extensions/no-standby-clock.rvx",
+   "bytes": 368,
+   "sha256": "18a7154a339f4174de9220fa5df5b1dae86e5ac955cbb630e79cdd8f2413f427",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/no-standby-clock.rvx",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-21",
+     "changelog": "Keeps Now Playing instead of the standby clock while music plays.",
+     "api": "1.80",
+     "file": "Extensions/no-standby-clock.rvx",
+     "bytes": 368,
+     "sha256": "18a7154a339f4174de9220fa5df5b1dae86e5ac955cbb630e79cdd8f2413f427",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/no-standby-clock.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
+   "id": "sleep-timer",
+   "name": "Sleep Timer",
+   "type": "media",
+   "version": "0.2.0-rv",
+   "author": "RepriseOS contributors",
+   "note": "Ported from RepriseOS extensions (github.com/RepriseOS/extensions)",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "Set Apple's sleep timer from the Now Playing context menu and see the minutes left in Now Playing.",
+   "changelog": "Ported from RepriseOS Sleep Timer 0.2.0 to RevisionOS API 1.80; minutes left on the Off row (no status-bar indicators in 1.80).",
+   "file": "Extensions/sleep-timer.rvx",
+   "bytes": 2476,
+   "sha256": "93bac0b0653e2958c1b82f2ba0723d9f2163a01721e114b4fe1492e7ad7d80a5",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/sleep-timer.rvx",
+   "versions": [
+    {
+     "version": "0.2.0-rv",
+     "date": "2026-12-21",
+     "changelog": "Ported from RepriseOS Sleep Timer 0.2.0 to RevisionOS API 1.80; minutes left on the Off row (no status-bar indicators in 1.80).",
+     "api": "1.80",
+     "file": "Extensions/sleep-timer.rvx",
+     "bytes": 2476,
+     "sha256": "93bac0b0653e2958c1b82f2ba0723d9f2163a01721e114b4fe1492e7ad7d80a5",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/sleep-timer.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
+   "id": "soft-hold",
+   "name": "Software Hold",
+   "type": "customization",
+   "version": "0.1.0",
+   "author": "Gameclash",
+   "note": "",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "Hold Play/Pause to lock the click wheel and buttons, hold it again to unlock. For a broken Hold switch. Holding Play/Pause no longer turns the iPod off.",
+   "changelog": "First version: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
+   "file": "Extensions/soft-hold.rvx",
+   "bytes": 1556,
+   "sha256": "73a92a67238d94cdbf5b45ad829d141dd831b43fc98c8a8669c7149161e53000",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/soft-hold.rvx",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "date": "2026-12-21",
+     "changelog": "First version: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
+     "api": "1.80",
+     "file": "Extensions/soft-hold.rvx",
+     "bytes": 1556,
+     "sha256": "73a92a67238d94cdbf5b45ad829d141dd831b43fc98c8a8669c7149161e53000",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/soft-hold.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
+   "id": "surround",
+   "name": "Surround",
+   "type": "audio",
+   "version": "0.2.1-rv",
+   "author": "RepriseOS contributors",
+   "note": "Ported from RepriseOS extensions (github.com/RepriseOS/extensions)",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "A wider stage for headphones: the right channel arrives a few milliseconds late outside a band you keep in place, with the image recentred.",
+   "changelog": "0.2.1: rebuilt with the editor fix from Bass Enhancement 0.2.1 (no change you can hear or see).",
+   "file": "Extensions/surround.rvx",
+   "bytes": 17164,
+   "sha256": "a9d663c29057394af183e3d24d39f1e0f135c30408ae1a555bb95b1dde45f7c7",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/surround.rvx",
+   "versions": [
+    {
+     "version": "0.2.1-rv",
+     "date": "2026-12-21",
+     "changelog": "0.2.1: rebuilt with the editor fix from Bass Enhancement 0.2.1 (no change you can hear or see).",
+     "api": "1.80",
+     "file": "Extensions/surround.rvx",
+     "bytes": 17164,
+     "sha256": "a9d663c29057394af183e3d24d39f1e0f135c30408ae1a555bb95b1dde45f7c7",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/surround.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
+   "id": "video-resume",
+   "name": "Video Resume",
+   "type": "media",
+   "version": "0.1.0",
+   "author": "Gameclash",
+   "note": "",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "Movies and TV episodes continue where you stopped them (5 s back), without the iTunesDB flag Folder Sync leaves off. Watched to the end: the next play starts over.",
+   "changelog": "First version: movies and TV episodes continue where you stopped them (5 s back); watched to the last minute, they start over.",
+   "file": "Extensions/video-resume.rvx",
+   "bytes": 2424,
+   "sha256": "401b66e39c6ae69f5d359c9c6e7334abe1835e0952f7538ac0d327d37f0eeda2",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/video-resume.rvx",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "date": "2026-12-21",
+     "changelog": "First version: movies and TV episodes continue where you stopped them (5 s back); watched to the last minute, they start over.",
+     "api": "1.80",
+     "file": "Extensions/video-resume.rvx",
+     "bytes": 2424,
+     "sha256": "401b66e39c6ae69f5d359c9c6e7334abe1835e0952f7538ac0d327d37f0eeda2",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/video-resume.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  }
+ ],
+ "games": [],
+ "apps": []
+}

@@ -1,0 +1,108 @@
+# Writes catalog.json (RevisionOS Revision Manager catalog, schema 1) from Extensions/*.rvx and their manifests.
+#   python make_catalog.py [--base https://gcisep.github.io/ipod-extensions]
+#   python make_catalog.py --public --base https://gcisep.github.io/ipod-extensions   (the GitHub copy: no Genius,
+#     wording without the PC sync; export_github.py runs it in the GitHub folder)
+# Keeps each extension's earlier versions in "versions" (read back from the current catalog.json), newest first.
+import argparse, datetime, hashlib, json, os, tomllib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ap = argparse.ArgumentParser()
+ap.add_argument("--base", default="https://gcisep.github.io/ipod-extensions")
+ap.add_argument("--public", action="store_true", help="the public GitHub catalog")
+a = ap.parse_args()
+base = a.base.rstrip("/")
+
+# where each .rvx's manifest lives (ports: the RevisionOS manifest build_port.py wrote; own: the source)
+MANIFESTS = {
+    "surround": "source/ports/surround/manifest.revisionos.toml",
+    "bass-enhancement": "source/ports/bass-enhancement/manifest.revisionos.toml",
+    "sleep-timer": "source/ports/sleep-timer/manifest.revisionos.toml",
+    "genius": "source/own/genius/manifest.toml",
+    "no-standby-clock": "source/own/no-standby-clock/manifest.toml",
+    "soft-hold": "source/own/soft-hold/manifest.toml",
+    "lyrics-plus": "source/own/lyrics-plus/manifest.toml",
+    "video-resume": "source/own/video-resume/manifest.toml",
+    "music-recap": "source/ports/music-recap/manifest.revisionos.toml",
+}
+CHANGELOG = {   # what's new in the current version, shown by Revision Manager
+    "surround": "0.2.1: rebuilt with the editor fix from Bass Enhancement 0.2.1 (no change you can hear or see).",
+    "bass-enhancement": "0.2.1: a short Menu press now leaves the Bass Enhancement screen (before, only holding Menu did).",
+    "sleep-timer": "Ported from RepriseOS Sleep Timer 0.2.0 to RevisionOS API 1.80; minutes left on the Off row (no status-bar indicators in 1.80).",
+    "genius": "Genius playlists and Genius Mixes from your own library, built on the PC.",
+    "no-standby-clock": "Keeps Now Playing instead of the standby clock while music plays.",
+    "music-recap": "0.2.6-rv: C418 is the default sleep artist until the PC sync sends a list. 0.2.5-rv: sleep artists are kept out of your totals, top songs and top artists and get their own page, While You Slept (the PC sync writes the list); fixes a crash (it could use up the iPod's memory); counts the plays waiting in the iPod's Play Counts file too.",
+    "video-resume": "First version: movies and TV episodes continue where you stopped them (5 s back); watched to the last minute, they start over. Positions also go to Jellyfin at the next PC sync.",
+    "lyrics-plus": "RevisionOS Lyrics 0.3.1 plus a timing nudge: on the lyrics screen hold Select, turn the wheel (0.1 s steps), press Select to save. Saved per song; the PC sync writes it into the .lrc. Turn the stock Lyrics off.",
+    "soft-hold": "First version: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
+}
+
+PUBLIC_CHANGELOG = {   # --public: the same news without our PC sync (not published)
+    "music-recap": "0.2.6-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the "
+                   "iPod's Play Counts file; stops caching before the iPod runs out of memory; sleep artists (C418 by "
+                   "default) are kept out of your totals, top songs and top artists and get their own page, While You "
+                   "Slept. Put your own, one per line, in /Revision/Data/Extensions/music-recap/sleep.txt (an empty "
+                   "file turns it off).",
+    "video-resume": "First version: movies and TV episodes continue where you stopped them (5 s back); watched to the "
+                    "last minute, they start over.",
+    "lyrics-plus": "RevisionOS Lyrics 0.3.1 plus a timing nudge: on the lyrics screen hold Select, turn the wheel "
+                   "(0.1 s steps), press Select to save. Saved per song on the iPod. Turn the stock Lyrics off.",
+}
+if a.public:
+    CHANGELOG.update(PUBLIC_CHANGELOG)
+REPO = "GCIsep/ipod-extensions" if a.public else "Gameclash/ipod-extensions"
+SOURCE = "https://github.com/GCIsep/ipod-extensions" if a.public else f"{base}/source.zip"
+
+old = {}
+if (HERE / "catalog.json").exists():
+    old = {e["id"]: e for e in json.loads((HERE / "catalog.json").read_text(encoding="utf-8")).get("extensions", [])}
+today = datetime.date.today().isoformat()
+exts, news = [], []
+for rvx in sorted((HERE / "Extensions").glob("*.rvx")):
+    ext_id = rvx.stem
+    if a.public and ext_id == "genius":
+        continue                            # needs our PC side, which isn't published
+    man = tomllib.loads((HERE / MANIFESTS[ext_id]).read_text(encoding="utf-8"))
+    data = rvx.read_bytes()
+    rel = f"Extensions/{rvx.name}"
+    cur = {"version": man["version"], "date": today, "changelog": CHANGELOG.get(ext_id, ""), "api": man["api"],
+           "file": rel, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "url": f"{base}/{rel}"}
+    prev = old.get(ext_id, {})
+    versions = [v for v in prev.get("versions", []) if v["version"] != cur["version"]]
+    same = next((v for v in prev.get("versions", []) if v["version"] == cur["version"] and v["sha256"] == cur["sha256"]), None)
+    if same:
+        cur["date"] = same.get("date", today)
+    elif prev.get("version") != cur["version"] or prev.get("sha256") != cur["sha256"]:
+        news.append({"id": ext_id, "title": f"{man['name']} {man['version']}", "summary": cur["changelog"],
+                     "version": man["version"]})
+    exts.append({"id": ext_id, "name": man["name"], "type": man.get("type", "utility"), "version": man["version"],
+                 "author": man.get("author", ""), "note": man.get("note", ""), "stability": man.get("stability", "beta"),
+                 "models": ["classic7g"], "api": man["api"], "default_enabled": False, "requires_custom_core": False,
+                 "description": man["description"], "changelog": cur["changelog"], "file": rel, "bytes": cur["bytes"],
+                 "sha256": cur["sha256"], "url": cur["url"], "versions": [cur, *versions],
+                 "source_repo": REPO, "source_url": SOURCE})
+
+catalog = {
+    "schema": 1, "repo": REPO, "repo_name": "Gameclash iPod extensions",
+    "repo_description": "RepriseOS extensions ported to RevisionOS 1.80, plus our own"
+                        + ("." if a.public else " (Genius, No Standby Clock)."),
+    "maintainer": "Gameclash", "website": base, "branch": "main",
+    "backbone_disclaimer": "Built for RevisionOS 1.80 (API 1.x). Turn new extensions on in Settings > Extensions. "
+                           "If one misbehaves, hold Previous at boot to start with extensions off.",
+    "custom_build_notice": "", "whats_new": news, "categories": [
+        {"id": "audio", "label": "Audio", "description": "Sound effects."},
+        {"id": "media", "label": "Media", "description": "Playback and library."},
+        {"id": "customization", "label": "Customization", "description": "Look and behaviour."},
+        {"id": "utility", "label": "Utility", "description": "Conveniences."}],
+    "extensions": exts, "games": [], "apps": [],
+}
+# the complete source as one zip (the web host lists no folders): source/, COPYING, README.md, build scripts
+import zipfile
+with zipfile.ZipFile(HERE / "source.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    for f in sorted([*(HERE / "source").rglob("*"), HERE / "COPYING", HERE / "README.md", HERE / "make_catalog.py"]):
+        if f.is_file():
+            z.write(f, f.relative_to(HERE).as_posix())
+(HERE / "catalog.json").write_text(json.dumps(catalog, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+print(f"catalog.json: {len(exts)} extensions, {len(news)} new/updated")
+for e in exts:
+    print(f"  {e['id']:18} {e['version']:10} {e['bytes']:6} B  {e['sha256'][:12]}")

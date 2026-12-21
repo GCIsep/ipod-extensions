@@ -1,0 +1,24 @@
+id = "surround"
+name = "Surround"
+description = "A wider stage for headphones: the right channel arrives a few milliseconds late outside a band you keep in place, with the image recentred."
+version = "0.2.1-rv"
+author = "RepriseOS contributors"
+note = "Ported from RepriseOS extensions (github.com/RepriseOS/extensions)"
+license = "GPL-3.0-only"
+api = "1.80"
+stability = "beta"
+type = "audio"
+
+[[module]]
+name = "main"
+trigger = "always"
+
+[[module]]
+name = "editor"
+trigger = "screen"
+screens = ["editor"]
+
+[[asset]]
+name = "settings-surround"
+file = "assets/settings-surround.png"
+pane = "icon"

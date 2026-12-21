@@ -1,0 +1,13 @@
+id = "no-standby-clock"
+name = "No Standby Clock"
+description = "Keeps Now Playing on screen (unlit) during playback instead of Apple's big standby clock."
+version = "1.0.0"
+author = "Gameclash"
+license = "GPL-3.0-only"
+api = "1.80"
+stability = "beta"
+type = "customization"
+
+[[module]]
+name = "main"
+trigger = "always"

@@ -1,0 +1,19 @@
+id = "music-recap"
+name = "Music Recap"
+description = "Explore your music and listening stats every December."
+version = "0.2.6"   # RevisionOS port: 0.2.2 + Play Counts, free-heap guard, sleep artists (C418 default)
+author = "RepriseOS contributors"
+license = "GPL-3.0-only"
+repository = "https://github.com/RepriseOS/repriseos-extensions"
+api = "2.12"
+stability = "beta"
+category = "media"
+
+[[module]]
+name = "main"
+trigger = "always"
+
+[[asset]]
+name = "settings-music-recap"
+file = "assets/settings-music-recap.png"
+kind = "icon"
