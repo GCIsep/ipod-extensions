@@ -36,7 +36,7 @@ CHANGELOG = {   # what's new in the current version, shown by Revision Manager
     "genius": "Genius playlists and Genius Mixes from your own library, built on the PC.",
     "no-standby-clock": "Keeps Now Playing instead of the standby clock while music plays.",
     "music-recap": "0.2.7-rv: the Minecraft playlist's artists (C418, Lena Raine, Aaron Cherof, Amos Roddy, Kumi Tanioka, fingerspit) are the sleep artists; While You Slept counts them together. 0.2.6-rv: a default sleep list until the PC sync sends one. 0.2.5-rv: sleep artists are kept out of your totals, top songs and top artists and get their own page, While You Slept (the PC sync writes the list); fixes a crash (it could use up the iPod's memory); counts the plays waiting in the iPod's Play Counts file too.",
-    "video-resume": "First version: movies and TV episodes continue where you stopped them (5 s back); watched to the last minute, they start over. Positions also go to Jellyfin at the next PC sync.",
+    "video-resume": "0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest first, with the time left; Select plays one from where you stopped. Positions also go to Jellyfin at the next PC sync.",
     "lyrics-plus": "RevisionOS Lyrics 0.3.1 plus a timing nudge: on the lyrics screen hold Select, turn the wheel (0.1 s steps), press Select to save. Saved per song; the PC sync writes it into the .lrc. Turn the stock Lyrics off.",
     "soft-hold": "0.1.1: fixes a crash when Play/Pause was held while the iPod was leaving disk mode (it now waits until the screens are back). 0.1.0: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
 }
@@ -44,8 +44,9 @@ CHANGELOG = {   # what's new in the current version, shown by Revision Manager
 PUBLIC_CHANGELOG = {   # --public: the same news without our PC sync (not published)
     "music-recap": "0.2.7-rv (RepriseOS Music Recap 0.2.2 on RevisionOS 1.80): also counts the plays waiting in the "
                    "iPod's Play Counts file; stops caching before the iPod runs out of memory.",
-    "video-resume": "First version: movies and TV episodes continue where you stopped them (5 s back); watched to the "
-                    "last minute, they start over.",
+    "video-resume": "0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest "
+                    "first, with the time left; Select plays one from where you stopped (new, not yet tested on "
+                    "hardware). 0.1.0: movies and TV episodes continue where you stopped them (5 s back).",
     "lyrics-plus": "RevisionOS Lyrics 0.3.1 plus a timing nudge: on the lyrics screen hold Select, turn the wheel "
                    "(0.1 s steps), press Select to save. Saved per song on the iPod. Turn the stock Lyrics off.",
 }

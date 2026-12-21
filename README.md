@@ -16,7 +16,7 @@ four [RepriseOS](https://github.com/RepriseOS/extensions) extensions ported to R
 | [Sleep Timer](#sleep-timer) | Apple's sleep timer from Now Playing's menu | Tested on hardware |
 | [No Standby Clock](#no-standby-clock) | Keeps Now Playing instead of the big standby clock | Tested on hardware |
 | [Software Hold](#software-hold) | Hold Play/Pause to lock the click wheel, for a broken Hold switch | Tested on hardware |
-| [Video Resume](#video-resume) | Movies and TV episodes continue where you stopped | Tested on hardware |
+| [Video Resume](#video-resume) | Movies and TV episodes continue where you stopped, plus a Continue Watching list | Tested on hardware (Continue Watching: **new, not yet tested**) |
 | [Lyrics+](#lyrics) | RevisionOS Lyrics with a timing nudge per song | Tested on hardware |
 | [Music Recap](#music-recap) | Your listening stats every December | **Port, latest changes not yet tested on hardware** |
 
@@ -77,6 +77,9 @@ Movies and TV episodes continue where you stopped them, 5 seconds back. If you w
 play starts from the beginning. It saves positions every 30 seconds, on pause and when you change video, in
 `Revision/Data/Extensions/video-resume/positions.txt`. Only movies, TV shows and rentals of 3 minutes or more;
 music videos and podcasts are left alone.
+
+**Continue Watching** (Videos menu): the videos you stopped halfway, most recently watched first, with the
+show and the time left. Select one and it plays from where you stopped.
 
 ### Lyrics+
 RevisionOS's Lyrics extension (0.3.1) plus a way to fix lyrics that are early or late. **Turn the stock Lyrics

@@ -6,12 +6,18 @@
  * position of the video playing, by its persistent id, in /Revola/Data/Extensions/video-resume/positions.txt
  * ("<persistent id hex> <ms>" per line, also read by the PC sync), and when a video starts from the beginning with
  * a position kept for it, seeks there, 5 s back. Played to its last minute, the position is dropped, so the next
- * play starts over. */
+ * play starts over.
+ *
+ * Continue Watching (0.2.0), in the Videos menu: the videos with a kept position, most recently watched first,
+ * with the show and the time left; Select plays one (the resume above then seeks to where it stopped). The
+ * library is reached as RevisionOS's iAP2 extension does (App -> browser -> owner -> track data); playback follows
+ * the Genius extension. */
 
 #include "osos-2.0.5.h"
 #include "rv_api.h"
 #include "rv_libc.h"
 #include "rv_media.h"
+#include "rv_menus.h"
 #include "rv_sites.h"
 #include "rv_ui.h"
 
@@ -23,6 +29,10 @@
 #define MIN_KEEP       15000U       /* positions before 15 s are not kept */
 #define END_MARGIN     60000U       /* within the last minute: watched */
 #define BACK_MS        5000U        /* resume a little before where it stopped */
+#define CW_MAX         30U          /* rows in Continue Watching */
+#define CW_TITLE       64U
+#define CW_DETAIL      64U
+#define WALK_MAX       100000U
 
 struct entry {
     uint32_t hi, lo;   /* persistent id */
@@ -65,7 +75,14 @@ static void put(uint32_t hi, uint32_t lo, uint32_t ms)
 {
     struct entry *e = find(hi, lo);
     if (e) {
-        if (e->ms != ms) {
+        uint32_t i = (uint32_t)(e - table);
+        if (i + 1U != count) {                      /* most recently watched last (Continue Watching's order) */
+            memmove(&table[i], &table[i + 1], (count - i - 1) * sizeof table[0]);
+            table[count - 1].hi = hi;
+            table[count - 1].lo = lo;
+            table[count - 1].ms = ms;
+            dirty = 1;
+        } else if (e->ms != ms) {
             e->ms = ms;
             dirty = 1;
         }
@@ -248,6 +265,212 @@ static void tick(void *arg)
     last_pos = pos;
 }
 
+
+/* ---------------------------------------------------------------- Continue Watching */
+
+struct cw_row {
+    struct MediaEntry *entry;
+    char title[CW_TITLE];
+    char detail[CW_DETAIL];
+};
+static struct cw_row *rows;
+static uint32_t row_count;
+
+static void cw_release(void)
+{
+    if (rows)
+        api->free(self, rows);
+    rows = NULL;
+    row_count = 0;
+}
+
+static void *library(void)
+{
+    if (!App)
+        return NULL;
+    void *browser = RV_FIELD(App, App_browser, void *);
+    void *owner = browser ? MediaBrowser_GetOwner(browser) : NULL;
+    void *td = owner ? RV_FIELD(owner, MediaBrowser_track_data, void *) : NULL;
+    return td && RV_FIELD(td, TrackData_magic, uint32_t) == TrackData_MagicValue ? td : NULL;
+}
+
+static void copy_text(const struct MediaItem *item, uint32_t slot, char *dst, uint32_t cap)
+{
+    dst[0] = 0;
+    _Alignas(4) uint8_t ns_raw[NativeString_bytes];
+    struct NativeString *ns = (struct NativeString *)ns_raw;
+    const char *t = rv_item_text(item, slot, ns);
+    if (t)
+        rv_copy_utf8(dst, cap, t);
+    NativeString_Destroy(ns);
+}
+
+static void left_text(char *out, uint32_t cap, uint32_t pos, uint32_t dur)
+{
+    uint32_t min = dur > pos ? (dur - pos + 59999U) / 60000U : 0U;
+    if (min >= 60U)
+        rv_format(out, cap, "%uh %02u left", (unsigned)(min / 60U), (unsigned)(min % 60U));
+    else
+        rv_format(out, cap, "%u min left", (unsigned)min);
+}
+
+/* rows[] from the table, newest first, for the videos the library still has. One walk over the library. */
+static void cw_build(void)
+{
+    cw_release();
+    if (!loaded)
+        load();
+    void *td = library();
+    if (!td || !count)
+        return;
+    rows = api->alloc(self, CW_MAX * (uint32_t)sizeof *rows);
+    void **found = api->alloc(self, count * (uint32_t)sizeof(void *));
+    if (!rows || !found) {
+        if (found)
+            api->free(self, found);
+        cw_release();
+        return;
+    }
+    memset(found, 0, count * sizeof(void *));
+    uint32_t left = count;
+    void *rec = RV_FIELD(td, TrackData_first_record, void *);
+    for (uint32_t steps = 0; rec && left && steps < WALK_MAX; steps++) {
+        if (RV_FIELD(rec, MediaRecord_track_data, const void *) != td)
+            break;
+        if (is_video(rec) && RV_FIELD(rec, MediaRecord_entries, void *)) {
+            uint32_t lo = RV_FIELD(rec, MediaRecord_persistent_id, uint32_t);
+            uint32_t hi = RV_FIELD(rec, MediaRecord_persistent_id + 4, uint32_t);
+            for (uint32_t i = 0; i < count; i++)
+                if (!found[i] && table[i].hi == hi && table[i].lo == lo) {
+                    found[i] = rec;
+                    left--;
+                    break;
+                }
+        }
+        rec = RV_FIELD(rec, MediaRecord_next, void *);
+    }
+    TrackData_AcquireStringCaches(td);
+    _Alignas(4) uint8_t item_buf[MediaItem_bytes];
+    struct MediaItem *item = (struct MediaItem *)item_buf;
+    for (uint32_t k = count; k-- > 0 && row_count < CW_MAX;) {
+        if (!found[k])
+            continue;
+        struct cw_row *r = &rows[row_count];
+        MediaItem_InitFromRecord(item, found[k], 0);
+        if (rv_item_valid(item)) {
+            char show[40], when[24];
+            copy_text(item, MediaItem_title_method, r->title, CW_TITLE);
+            copy_text(item, MediaItem_show_name_method, show, sizeof show);
+            left_text(when, sizeof when, table[k].ms, rv_item_value(item, MediaItem_duration_method));
+            if (show[0])
+                rv_format(r->detail, CW_DETAIL, "%s \xc2\xb7 %s", show, when);
+            else
+                rv_copy_utf8(r->detail, CW_DETAIL, when);
+            if (!r->title[0])
+                rv_copy_utf8(r->title, CW_TITLE, "Untitled video");
+            r->entry = RV_FIELD(found[k], MediaRecord_entries, struct MediaEntry *);
+            row_count++;
+        }
+        MediaItem_Destroy(item);
+    }
+    TrackData_ReleaseStringCaches(td);
+    api->free(self, found);
+}
+
+static int cw_play(const struct rv_context *ctx, struct MediaEntry *src)
+{
+    uint32_t added = 0;
+    void *player = rv_player_lock();
+    if (!player)
+        return 0;
+    ArtworkSession_Stop((uint8_t *)player + MediaPlayer_artwork_session);
+    MediaPlayer_InitializePlaybackList(player, 0u, 3u);
+    void *view = (uint8_t *)player + MediaPlayer_playback_view;
+    struct MediaList *dst = RV_FIELD(view, MediaListView_list, struct MediaList *);
+    struct MediaEntry *root = dst ? RV_FIELD(dst, MediaList_root, struct MediaEntry *) : NULL;
+    if (MediaListView_IsValid(view) && dst && root && src) {
+        void *td = RV_FIELD(dst, MediaList_track_data, void *);
+        if (td)
+            TrackData_AcquireStringCaches(td);
+        struct MediaEntry *cursor[2] = {root, NULL};
+        if (MediaList_CopyEntryAtPosition(src, dst, cursor, 0u))
+            added = 1;
+        if (td)
+            TrackData_ReleaseStringCaches(td);
+        if (added) {
+            MediaList_NotifyChanged(dst);
+            MediaPlayer_ClearPreparedTrack(player);
+            Audio_SetPlaybackSource(RV_FIELD(player, MediaPlayer_playback_source, void *));
+            MediaPlayer_PlayIndex(player, 0, 0u, 0u, 0u);
+            if (RV_FIELD(player, MediaPlayer_current_track, void *))
+                MediaPlayer_RebuildArtwork(player);
+        }
+    }
+    rv_player_unlock(player);
+    if (!added)
+        return 0;
+    if (App)
+        App_SyncCurrentItem(App);
+    if (NowPlayingModel_Instance)
+        NowPlayingModel_RefreshCurrentItem(NowPlayingModel_Instance);
+    void *np = ControllerRegistry_InvokeControllerFactory(UI_GetControllerRegistry(), "TMediaNowPlayingCntlr",
+                                                          "TMediaNowPlayingCntlr");
+    if (np && ctx && ctx->controller) {
+        void (*push)(void *, void *) =
+            *(void **)((uint8_t *)*(void **)ctx->controller + ScreenController_push_method);
+        push(ctx->controller, np);
+    }
+    return 1;
+}
+
+static void cw_open(const struct rv_context *ctx)
+{
+    (void)ctx;
+    if (dirty)
+        save();
+    cw_build();
+    api->ui_push(self, "continue", NULL);
+}
+
+static uint32_t cw_rows(const struct rv_context *ctx)
+{
+    (void)ctx;
+    return row_count ? row_count : 1u;
+}
+
+static const char *cw_row(const struct rv_context *ctx, uint32_t index, const char **detail)
+{
+    (void)ctx;
+    if (!row_count) {
+        *detail = "Videos you stop halfway show up here";
+        return "Nothing to continue";
+    }
+    *detail = rows[index].detail;
+    return rows[index].title;
+}
+
+static int cw_select(const struct rv_context *ctx, uint32_t index)
+{
+    if (index < row_count)
+        cw_play(ctx, rows[index].entry);
+    return 0;
+}
+
+static void cw_closed(const struct rv_context *ctx)
+{
+    (void)ctx;
+    cw_release();
+}
+
+static const struct rv_screen screens[] = {
+    RV_SCREEN_DYNAMIC_LIST("continue", "Continue Watching", cw_rows, cw_row, cw_select,
+                           .dynamic.detail = RV_DETAIL_BELOW, .closed = cw_closed),
+};
+
+static const struct rv_menu_entry entries[] = {
+    RV_MENU_ENTRY(RV_MENU_VIDEOS, RV_VIDEOS_MOVIES, RV_ROW_ACTION("Continue Watching", cw_open)),
+};
+
 /* Leaving disk mode: the PC may have written positions (from Jellyfin): read the file again. */
 static uint32_t on_disk_mode_exit(const void *next)
 {
@@ -266,6 +489,7 @@ static void on_unload(void)
 {
     if (dirty)
         save();
+    cw_release();
     timer = NULL;                                  /* the core stops a module's timers before it unloads */
     loaded = have_cur = 0;
 }
@@ -274,6 +498,8 @@ static const struct rv_descriptor extension = {
     .size = sizeof extension,
     .unload = on_unload,
     RV_HOOKS(hooks),
+    RV_SCREENS(screens),
+    RV_ENTRIES(entries),
 };
 
 const struct rv_descriptor *rv_module_entry(const struct rv_api *core, rv_extension_handle handle)

@@ -10,10 +10,10 @@
  "custom_build_notice": "",
  "whats_new": [
   {
-   "id": "soft-hold",
-   "title": "Software Hold 0.1.1",
-   "summary": "0.1.1: fixes a crash when Play/Pause was held while the iPod was leaving disk mode (it now waits until the screens are back). 0.1.0: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
-   "version": "0.1.1"
+   "id": "video-resume",
+   "title": "Video Resume 0.2.0",
+   "summary": "0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest first, with the time left; Select plays one from where you stopped (new, not yet tested on hardware). 0.1.0: movies and TV episodes continue where you stopped them (5 s back).",
+   "version": "0.2.0"
   }
  ],
  "categories": [
@@ -308,7 +308,7 @@
    "id": "video-resume",
    "name": "Video Resume",
    "type": "media",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "author": "Gameclash",
    "note": "",
    "stability": "beta",
@@ -318,13 +318,23 @@
    "api": "1.80",
    "default_enabled": false,
    "requires_custom_core": false,
-   "description": "Movies and TV episodes continue where you stopped them (5 s back), without the iTunesDB flag Folder Sync leaves off. Watched to the end: the next play starts over.",
-   "changelog": "First version: movies and TV episodes continue where you stopped them (5 s back); watched to the last minute, they start over.",
+   "description": "Movies and TV episodes continue where you stopped them (5 s back), and Videos > Continue Watching lists the ones you stopped halfway. Watched to the end: the next play starts over.",
+   "changelog": "0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest first, with the time left; Select plays one from where you stopped (new, not yet tested on hardware). 0.1.0: movies and TV episodes continue where you stopped them (5 s back).",
    "file": "Extensions/video-resume.rvx",
-   "bytes": 2424,
-   "sha256": "401b66e39c6ae69f5d359c9c6e7334abe1835e0952f7538ac0d327d37f0eeda2",
+   "bytes": 4952,
+   "sha256": "f3d948fde8784dbb24ed3708ebafd3ab4b136a119013b90cca21900baa2cc859",
    "url": "https://gcisep.github.io/ipod-extensions/Extensions/video-resume.rvx",
    "versions": [
+    {
+     "version": "0.2.0",
+     "date": "2026-12-21",
+     "changelog": "0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest first, with the time left; Select plays one from where you stopped (new, not yet tested on hardware). 0.1.0: movies and TV episodes continue where you stopped them (5 s back).",
+     "api": "1.80",
+     "file": "Extensions/video-resume.rvx",
+     "bytes": 4952,
+     "sha256": "f3d948fde8784dbb24ed3708ebafd3ab4b136a119013b90cca21900baa2cc859",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/video-resume.rvx"
+    },
     {
      "version": "0.1.0",
      "date": "2026-12-21",
