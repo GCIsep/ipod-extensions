@@ -20,6 +20,8 @@ MANIFESTS = {
     "sleep-timer": "source/ports/sleep-timer/manifest.revisionos.toml",
     "no-standby-clock": "source/own/no-standby-clock/manifest.toml",
     "soft-hold": "source/own/soft-hold/manifest.toml",
+    "search-covers": "source/own/search-covers/manifest.toml",
+    "subtitle-language": "source/own/subtitle-language/manifest.toml",
     "lyrics-plus": "source/own/lyrics-plus/manifest.toml",
     "video-resume": "source/own/video-resume/manifest.toml",
     "music-recap": "source/ports/music-recap/manifest.revisionos.toml",
@@ -40,6 +42,8 @@ CHANGELOG = {   # what's new in the current version, shown by Revision Manager
     "long-resume": "First version: music tracks of 20 minutes or more continue where you stopped them.",
     "battery-stats": "First version: Settings > Battery shows the charge, about how long it lasts at your drain, the time and charge since unplugged, and the last full charge.",
     "lyrics-plus": "RevisionOS Lyrics 0.3.1 plus a timing nudge: on the lyrics screen hold Select, turn the wheel (0.1 s steps), press Select to save. Saved per song; the PC sync writes it into the .lrc. Turn the stock Lyrics off.",
+    "search-covers": "0.1.0: Music > Search shows the cover of each song and album instead of Apple's icons.",
+    "subtitle-language": "0.1.0: choose which subtitles to show when a video has more than one language (Videos > Subtitles).",
     "soft-hold": "0.1.1: fixes a crash when Play/Pause was held while the iPod was leaving disk mode (it now waits until the screens are back). 0.1.0: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
 }
 
@@ -63,7 +67,8 @@ PUBLIC_SKIP = {"genius",          # needs our PC side, which isn't published
                "sleep-music",     # our playlist and PC sync
                "smart-ratings",   # until tested on the iPod
                "playlist-add", "fix-list", "get-album", "sync-report",    # need our PC sync
-               "focus-timer"}    # untested yet
+               "focus-timer", "calculator", "unit-converter",
+               "now-playing-cover"}    # untested yet
 old = {}
 if (HERE / "catalog.json").exists():
     old = {e["id"]: e for e in json.loads((HERE / "catalog.json").read_text(encoding="utf-8")).get("extensions", [])}
@@ -93,6 +98,31 @@ for rvx in sorted((HERE / "Extensions").glob("*.rvx")):
                  "sha256": cur["sha256"], "url": cur["url"], "versions": [cur, *versions],
                  "source_repo": REPO, "source_url": SOURCE})
 
+# games, from Games/: ours (source/own/games, made by its build.py) and the free ones of games.toml (fetch_games.py);
+# not in the public catalog
+games = []
+if not a.public and (HERE / "games.toml").exists():
+    import plistlib
+    had = json.loads((HERE / "catalog.json").read_text(encoding="utf-8")).get("games", []) if old else []
+    dates = {(g["id"], g["version"]): g["versions"][0]["date"] for g in had}
+    ours = {f.parent.name: tomllib.loads(f.read_text(encoding="utf-8")) for f in sorted((HERE / "source/own/games").glob("*/game.toml"))}
+    for gid, g in [*ours.items(), *tomllib.loads((HERE / "games.toml").read_text(encoding="utf-8")).items()]:
+        d = HERE / "Games" / gid
+        if not (d / "Manifest.plist").exists():
+            print(f"  {gid}: not in Games/, left out (run fetch_games.py or source/own/games/build.py)")
+            continue
+        ver = plistlib.loads((d / "Manifest.plist").read_bytes())["Version"]
+        files = [{"name": f.relative_to(d).as_posix(), "path": f"Games/{gid}/{f.relative_to(d).as_posix()}",
+                  "bytes": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
+                  "url": f"{base}/Games/{gid}/{f.relative_to(d).as_posix()}"} for f in sorted(d.rglob("*")) if f.is_file()]
+        size, change = sum(f["bytes"] for f in files), g.get("changelog") or f"Free game ({g['licence']}). Source: {g['source']}"
+        games.append({"id": gid, "folder": gid, "kind": "game", "name": g["name"], "version": ver,
+                      "author": g.get("author", "Gameclash"),
+                      "note": "", "description": g["description"], "changelog": change, "total_bytes": size, "files": files,
+                      "versions": [{"version": ver, "date": dates.get((gid, ver), today), "changelog": change, "total_bytes": size,
+                                    "files": files}], "source_repo": REPO if gid in ours else "RepriseOS/homebrew",
+                      "source_url": g.get("source", SOURCE)})
+
 catalog = {
     "schema": 1, "repo": REPO, "repo_name": "Gameclash iPod extensions",
     "repo_description": "RepriseOS extensions ported to RevisionOS 1.80, plus our own"
@@ -105,7 +135,7 @@ catalog = {
         {"id": "media", "label": "Media", "description": "Playback and library."},
         {"id": "customization", "label": "Customization", "description": "Look and behaviour."},
         {"id": "utility", "label": "Utility", "description": "Conveniences."}],
-    "extensions": exts, "games": [], "apps": [],
+    "extensions": exts, "games": games, "apps": [],
 }
 # the complete source as one zip (the web host lists no folders): source/, COPYING, README.md, build scripts
 import zipfile
@@ -114,6 +144,6 @@ with zipfile.ZipFile(HERE / "source.zip", "w", zipfile.ZIP_DEFLATED) as z:
         if f.is_file():
             z.write(f, f.relative_to(HERE).as_posix())
 (HERE / "catalog.json").write_text(json.dumps(catalog, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-print(f"catalog.json: {len(exts)} extensions, {len(news)} new/updated")
+print(f"catalog.json: {len(exts)} extensions, {len(news)} new/updated, {len(games)} games")
 for e in exts:
     print(f"  {e['id']:18} {e['version']:10} {e['bytes']:6} B  {e['sha256'][:12]}")

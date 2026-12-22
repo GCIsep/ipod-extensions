@@ -22,6 +22,8 @@ four [RepriseOS](https://github.com/RepriseOS/extensions) extensions ported to R
 | [Random Album](#random-album) | One button that plays a random album start to finish | Tested on hardware |
 | [Long Track Resume](#long-track-resume) | Mixes and live sets of 20 minutes or more continue where you stopped | Tested on hardware |
 | [Battery Stats](#battery-stats) | Charge, time left, drain and last full charge in Settings | Tested on hardware |
+| [Search Covers](#search-covers) | Album covers in Music > Search instead of Apple's icons | Tested on hardware |
+| [Subtitle Language](#subtitle-language) | Choose which subtitles a video with several languages shows | Tested on hardware |
 | [Music Recap](#music-recap) | Your listening stats every December | **Port, latest changes not yet tested on hardware** |
 
 ## Installing
@@ -139,6 +141,18 @@ The charge is read once a minute the way RevisionOS's Battery Percentage reads i
 the iPod is awake on battery (asleep it uses almost nothing), so "time left" means time of use. The estimate appears
 after about 15 minutes of use since unplugging. Kept in `Revision/Data/Extensions/battery-stats/state.bin`, so a
 restart doesn't lose it.
+
+### Search Covers
+Songs and albums in **Music > Search** show their cover. Apple's search only draws an icon for each kind of result.
+Artists, and songs without a cover, keep the icon. Nothing to set.
+
+### Subtitle Language
+For videos with subtitles in more than one language: **Videos > Subtitles**, pick a language. It counts from the next
+video you open. Apple's own Subtitles setting (Videos > Settings) must be on.
+- A video without that language shows the subtitles it would show anyway.
+- **Automatic** is Apple's choice: usually the last subtitle track in the file.
+- It works with subtitle tracks inside MP4/M4V files that are marked with their language, not with subtitles that are
+  part of the picture.
 
 ### Music Recap
 In **December**, Music Recap appears in the main menu: a few pages about your year on the iPod (plays, top songs,

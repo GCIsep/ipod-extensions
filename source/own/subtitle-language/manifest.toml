@@ -1,0 +1,22 @@
+id = "subtitle-language"
+name = "Subtitle Language"
+description = "Choose which subtitles to show when a video has more than one language: Videos > Subtitles. A video without that language keeps the subtitles it shows today. Apple's Subtitles setting must be on."
+version = "0.1.0"
+author = "Gameclash"
+license = "GPL-3.0-only"
+api = "1.80"
+stability = "beta"
+type = "customization"
+
+[[module]]
+name = "main"
+trigger = "always"
+
+# The MP4 reader's "are there subtitle tracks?" (argument: the reader), asked once when a file is opened: every track
+# is known by then and none has been picked yet
+[[site]]
+name = "subtitle_tracks_read"
+address = 0x081BD970
+kind = "call"
+expected = 0xEBFFEE79
+argc = 1

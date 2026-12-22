@@ -1,0 +1,21 @@
+id = "search-covers"
+name = "Search Covers"
+description = "Music > Search shows the cover of each song and album instead of Apple's icons. Artists, and songs without a cover, keep the icon."
+version = "0.1.0"
+author = "Gameclash"
+license = "GPL-3.0-only"
+api = "1.80"
+stability = "beta"
+type = "customization"
+
+[[module]]
+name = "main"
+trigger = "always"
+
+# The search results' "get resource of row n" (method 0x80, five arguments): replaced as a plain address
+[[site]]
+name = "search_row_resource"
+address = 0x0898C0C4
+kind = "word"
+expected = 0x08128A90
+argc = 0

@@ -10,9 +10,15 @@
  "custom_build_notice": "",
  "whats_new": [
   {
-   "id": "long-resume",
-   "title": "Long Track Resume 0.1.0",
-   "summary": "First version: music tracks of 20 minutes or more continue where you stopped them.",
+   "id": "search-covers",
+   "title": "Search Covers 0.1.0",
+   "summary": "0.1.0: Music > Search shows the cover of each song and album instead of Apple's icons.",
+   "version": "0.1.0"
+  },
+  {
+   "id": "subtitle-language",
+   "title": "Subtitle Language 0.1.0",
+   "summary": "0.1.0: choose which subtitles to show when a video has more than one language (Videos > Subtitles).",
    "version": "0.1.0"
   }
  ],
@@ -295,6 +301,41 @@
    "source_url": "https://github.com/GCIsep/ipod-extensions"
   },
   {
+   "id": "search-covers",
+   "name": "Search Covers",
+   "type": "customization",
+   "version": "0.1.0",
+   "author": "Gameclash",
+   "note": "",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "Music > Search shows the cover of each song and album instead of Apple's icons. Artists, and songs without a cover, keep the icon.",
+   "changelog": "0.1.0: Music > Search shows the cover of each song and album instead of Apple's icons.",
+   "file": "Extensions/search-covers.rvx",
+   "bytes": 1436,
+   "sha256": "b16bb18befd53944bda6bb96980c5eb815268962d5aa713d3e39513ce1dd5053",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/search-covers.rvx",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "date": "2026-12-22",
+     "changelog": "0.1.0: Music > Search shows the cover of each song and album instead of Apple's icons.",
+     "api": "1.80",
+     "file": "Extensions/search-covers.rvx",
+     "bytes": 1436,
+     "sha256": "b16bb18befd53944bda6bb96980c5eb815268962d5aa713d3e39513ce1dd5053",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/search-covers.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
    "id": "sleep-timer",
    "name": "Sleep Timer",
    "type": "media",
@@ -404,6 +445,41 @@
      "bytes": 4868,
      "sha256": "d26ec11dea204e9c98614a6feae74e85a87f12cecca69c135b466b4440e714cc",
      "url": "https://gcisep.github.io/ipod-extensions/Extensions/song-stats.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
+   "id": "subtitle-language",
+   "name": "Subtitle Language",
+   "type": "customization",
+   "version": "0.1.0",
+   "author": "Gameclash",
+   "note": "",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "Choose which subtitles to show when a video has more than one language: Videos > Subtitles. A video without that language keeps the subtitles it shows today. Apple's Subtitles setting must be on.",
+   "changelog": "0.1.0: choose which subtitles to show when a video has more than one language (Videos > Subtitles).",
+   "file": "Extensions/subtitle-language.rvx",
+   "bytes": 1308,
+   "sha256": "051e1e82e408c40f049979cac8dad06a56949c1ffd9a138ca89f7094009b2961",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/subtitle-language.rvx",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "date": "2026-12-22",
+     "changelog": "0.1.0: choose which subtitles to show when a video has more than one language (Videos > Subtitles).",
+     "api": "1.80",
+     "file": "Extensions/subtitle-language.rvx",
+     "bytes": 1308,
+     "sha256": "051e1e82e408c40f049979cac8dad06a56949c1ffd9a138ca89f7094009b2961",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/subtitle-language.rvx"
     }
    ],
    "source_repo": "GCIsep/ipod-extensions",
