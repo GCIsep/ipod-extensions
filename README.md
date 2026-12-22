@@ -20,6 +20,7 @@ four [RepriseOS](https://github.com/RepriseOS/extensions) extensions ported to R
 | [Lyrics+](#lyrics) | RevisionOS Lyrics with a timing nudge per song | Tested on hardware |
 | [Song Stats](#song-stats) | Plays, last played, date added and skips, right in Now Playing | Tested on hardware |
 | [Random Album](#random-album) | One button that plays a random album start to finish | Tested on hardware |
+| [Long Track Resume](#long-track-resume) | Mixes and live sets of 20 minutes or more continue where you stopped | Tested on hardware |
 | [Battery Stats](#battery-stats) | Charge, time left, drain and last full charge in Settings | Tested on hardware |
 | [Music Recap](#music-recap) | Your listening stats every December | **Port, latest changes not yet tested on hardware** |
 
@@ -118,6 +119,11 @@ A **Random Album** row in the main menu (near Playlists): it picks an album at r
 track to its last (disc, then track number), then opens Now Playing. Albums of fewer than 4 songs (singles) are passed
 over while there are others, and the same album doesn't come up twice in a row. It starts from a random song, so longer
 albums come up a little more often.
+
+### Long Track Resume
+Music tracks of 20 minutes or more (mixes, live sets, long pieces) continue where you stopped them, 5 seconds back.
+Played to the last minute, the next play starts from the beginning. Nothing to set. Audiobooks and podcasts are left to
+Apple's own resume. Positions are kept in `Revision/Data/Extensions/long-resume/positions.txt`.
 
 ### Battery Stats
 **Settings > Battery** (after About):

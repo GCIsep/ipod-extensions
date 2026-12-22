@@ -1,0 +1,13 @@
+id = "long-resume"
+name = "Long Track Resume"
+description = "Music tracks of 20 minutes or more (mixes, live sets) continue where you stopped them, 5 s back. Played to the end, the next play starts over."
+version = "0.1.0"
+author = "Gameclash"
+license = "GPL-3.0-only"
+api = "1.80"
+stability = "beta"
+type = "media"
+
+[[module]]
+name = "main"
+trigger = "always"

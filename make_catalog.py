@@ -18,33 +18,25 @@ MANIFESTS = {
     "surround": "source/ports/surround/manifest.revisionos.toml",
     "bass-enhancement": "source/ports/bass-enhancement/manifest.revisionos.toml",
     "sleep-timer": "source/ports/sleep-timer/manifest.revisionos.toml",
-    "genius": "source/own/genius/manifest.toml",
     "no-standby-clock": "source/own/no-standby-clock/manifest.toml",
     "soft-hold": "source/own/soft-hold/manifest.toml",
     "lyrics-plus": "source/own/lyrics-plus/manifest.toml",
     "video-resume": "source/own/video-resume/manifest.toml",
     "music-recap": "source/ports/music-recap/manifest.revisionos.toml",
-    "sleep-music": "source/own/sleep-music/manifest.toml",
     "song-stats": "source/own/song-stats/manifest.toml",
     "random-album": "source/own/random-album/manifest.toml",
-    "smart-ratings": "source/own/smart-ratings/manifest.toml",
     "long-resume": "source/own/long-resume/manifest.toml",
     "battery-stats": "source/own/battery-stats/manifest.toml",
-    "playlist-add": "source/own/playlist-add/manifest.toml",
 }
 CHANGELOG = {   # what's new in the current version, shown by Revision Manager
-    "sleep-music": "First version: Sleep Music in the main menu plays the Minecraft playlist shuffled and on repeat, no stopping (the PC sync sends the playlist; until then, the songs of its six artists).",
     "song-stats": "0.4.6: in Now Playing, center-click past Shuffle and the title, artist and album lines show the song's stats (12 plays · 1 h 12 min / Played yesterday / Added 4 Mar 25 · 3 skips); center again, Menu, another song or 15 s brings the song back. Debug logs off.",
     "surround": "0.2.1: rebuilt with the editor fix from Bass Enhancement 0.2.1 (no change you can hear or see).",
     "bass-enhancement": "0.2.1: a short Menu press now leaves the Bass Enhancement screen (before, only holding Menu did).",
     "sleep-timer": "Ported from RepriseOS Sleep Timer 0.2.0 to RevisionOS API 1.80; minutes left on the Off row (no status-bar indicators in 1.80).",
-    "genius": "Genius playlists and Genius Mixes from your own library, built on the PC.",
     "no-standby-clock": "Keeps Now Playing instead of the standby clock while music plays.",
     "music-recap": "0.2.7-rv: the Minecraft playlist's artists (C418, Lena Raine, Aaron Cherof, Amos Roddy, Kumi Tanioka, fingerspit) are the sleep artists; While You Slept counts them together. 0.2.6-rv: a default sleep list until the PC sync sends one. 0.2.5-rv: sleep artists are kept out of your totals, top songs and top artists and get their own page, While You Slept (the PC sync writes the list); fixes a crash (it could use up the iPod's memory); counts the plays waiting in the iPod's Play Counts file too.",
     "video-resume": "0.3.0: Next Episode: near the end of a TV episode that is the last thing playing, the show's next episode is added after it, so it plays on. The screen now stays lit while a video plays (it went dark mid-movie). 0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest first, with the time left; Select plays one from where you stopped. Positions also go to Jellyfin at the next PC sync.",
     "random-album": "First version: Random Album in the main menu plays a random album start to finish (no singles, never the same album twice in a row).",
-    "smart-ratings": "First version: Settings > Smart Ratings. Skip 1-Star in Shuffle, and Rate from Plays & Skips (3 skips: a star down, 5 plays: a star up, between 2 and 4 stars). Recent Changes lists what it did.",
-    "playlist-add": "First version: hold Select on a song > Add to Playlist, pick a playlist (again to cancel); the PC sync adds it to the Navidrome playlist. Music > Playlist Requests lists what's waiting (Select cancels or restores) and what the last sync did.",
     "long-resume": "First version: music tracks of 20 minutes or more continue where you stopped them.",
     "battery-stats": "First version: Settings > Battery shows the charge, about how long it lasts at your drain, the time and charge since unplugged, and the last full charge.",
     "lyrics-plus": "RevisionOS Lyrics 0.3.1 plus a timing nudge: on the lyrics screen hold Select, turn the wheel (0.1 s steps), press Select to save. Saved per song; the PC sync writes it into the .lrc. Turn the stock Lyrics off.",
@@ -69,8 +61,9 @@ SOURCE = "https://github.com/GCIsep/ipod-extensions" if a.public else f"{base}/s
 
 PUBLIC_SKIP = {"genius",          # needs our PC side, which isn't published
                "sleep-music",     # our playlist and PC sync
-               "smart-ratings", "long-resume",   # until tested on the iPod
-               "playlist-add"}    # needs our PC sync
+               "smart-ratings",   # until tested on the iPod
+               "playlist-add", "fix-list", "get-album", "sync-report",    # need our PC sync
+               "focus-timer"}    # untested yet
 old = {}
 if (HERE / "catalog.json").exists():
     old = {e["id"]: e for e in json.loads((HERE / "catalog.json").read_text(encoding="utf-8")).get("extensions", [])}

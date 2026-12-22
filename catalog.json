@@ -10,22 +10,10 @@
  "custom_build_notice": "",
  "whats_new": [
   {
-   "id": "battery-stats",
-   "title": "Battery Stats 0.1.0",
-   "summary": "First version: Settings > Battery shows the charge, about how long it lasts at your drain, the time and charge since unplugged, and the last full charge.",
+   "id": "long-resume",
+   "title": "Long Track Resume 0.1.0",
+   "summary": "First version: music tracks of 20 minutes or more continue where you stopped them.",
    "version": "0.1.0"
-  },
-  {
-   "id": "random-album",
-   "title": "Random Album 0.1.0",
-   "summary": "First version: Random Album in the main menu plays a random album start to finish (no singles, never the same album twice in a row).",
-   "version": "0.1.0"
-  },
-  {
-   "id": "video-resume",
-   "title": "Video Resume 0.3.0",
-   "summary": "0.3.0: Next Episode: near the end of a TV episode that is the last thing playing, the show's next episode is added after it, so it plays on. The screen now stays lit while a video plays (it went dark mid-movie). 0.2.0: Videos > Continue Watching lists the movies and episodes you stopped halfway, newest first, with the time left. 0.1.0: movies and TV episodes continue where you stopped them (5 s back).",
-   "version": "0.3.0"
   }
  ],
  "categories": [
@@ -116,6 +104,41 @@
      "bytes": 4272,
      "sha256": "beedc504634bc3595bf1d6a16e8ac321d39986222e2bfe5796a6b9320d33fc33",
      "url": "https://gcisep.github.io/ipod-extensions/Extensions/battery-stats.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
+   "id": "long-resume",
+   "name": "Long Track Resume",
+   "type": "media",
+   "version": "0.1.0",
+   "author": "Gameclash",
+   "note": "",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "Music tracks of 20 minutes or more (mixes, live sets) continue where you stopped them, 5 s back. Played to the end, the next play starts over.",
+   "changelog": "First version: music tracks of 20 minutes or more continue where you stopped them.",
+   "file": "Extensions/long-resume.rvx",
+   "bytes": 2996,
+   "sha256": "9f4154c3ca36d7cdf41a95215171b12ab2d5b9dd5e0b7b2abde7fb206b06b558",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/long-resume.rvx",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "date": "2026-12-22",
+     "changelog": "First version: music tracks of 20 minutes or more continue where you stopped them.",
+     "api": "1.80",
+     "file": "Extensions/long-resume.rvx",
+     "bytes": 2996,
+     "sha256": "9f4154c3ca36d7cdf41a95215171b12ab2d5b9dd5e0b7b2abde7fb206b06b558",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/long-resume.rvx"
     }
    ],
    "source_repo": "GCIsep/ipod-extensions",
