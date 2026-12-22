@@ -21,6 +21,7 @@ MANIFESTS = {
     "no-standby-clock": "source/own/no-standby-clock/manifest.toml",
     "soft-hold": "source/own/soft-hold/manifest.toml",
     "search-covers": "source/own/search-covers/manifest.toml",
+    "now-playing-cover": "source/own/now-playing-cover/manifest.toml",
     "subtitle-language": "source/own/subtitle-language/manifest.toml",
     "lyrics-plus": "source/own/lyrics-plus/manifest.toml",
     "video-resume": "source/own/video-resume/manifest.toml",
@@ -43,8 +44,9 @@ CHANGELOG = {   # what's new in the current version, shown by Revision Manager
     "battery-stats": "First version: Settings > Battery shows the charge, about how long it lasts at your drain, the time and charge since unplugged, and the last full charge.",
     "lyrics-plus": "RevisionOS Lyrics 0.3.1 plus a timing nudge: on the lyrics screen hold Select, turn the wheel (0.1 s steps), press Select to save. Saved per song; the PC sync writes it into the .lrc. Turn the stock Lyrics off.",
     "search-covers": "0.1.0: Music > Search shows the cover of each song and album instead of Apple's icons.",
+    "now-playing-cover": "0.1.0: the main menu's Now Playing row shows the playing song's cover instead of a music note.",
     "subtitle-language": "0.1.0: choose which subtitles to show when a video has more than one language (Videos > Subtitles).",
-    "soft-hold": "0.1.1: fixes a crash when Play/Pause was held while the iPod was leaving disk mode (it now waits until the screens are back). 0.1.0: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
+    "soft-hold": "0.2.0: a padlock shows in the status bar while it is locked. 0.1.1: fixes a crash when Play/Pause was held while the iPod was leaving disk mode (it now waits until the screens are back). 0.1.0: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
 }
 
 PUBLIC_CHANGELOG = {   # --public: the same news without our PC sync (not published)
@@ -67,8 +69,7 @@ PUBLIC_SKIP = {"genius",          # needs our PC side, which isn't published
                "sleep-music",     # our playlist and PC sync
                "smart-ratings",   # until tested on the iPod
                "playlist-add", "fix-list", "get-album", "sync-report",    # need our PC sync
-               "focus-timer", "calculator", "unit-converter",
-               "now-playing-cover"}    # untested yet
+               "focus-timer", "calculator", "unit-converter"}    # untested yet
 old = {}
 if (HERE / "catalog.json").exists():
     old = {e["id"]: e for e in json.loads((HERE / "catalog.json").read_text(encoding="utf-8")).get("extensions", [])}

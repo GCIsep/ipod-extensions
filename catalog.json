@@ -10,16 +10,16 @@
  "custom_build_notice": "",
  "whats_new": [
   {
-   "id": "search-covers",
-   "title": "Search Covers 0.1.0",
-   "summary": "0.1.0: Music > Search shows the cover of each song and album instead of Apple's icons.",
+   "id": "now-playing-cover",
+   "title": "Now Playing Cover 0.1.0",
+   "summary": "0.1.0: the main menu's Now Playing row shows the playing song's cover instead of a music note.",
    "version": "0.1.0"
   },
   {
-   "id": "subtitle-language",
-   "title": "Subtitle Language 0.1.0",
-   "summary": "0.1.0: choose which subtitles to show when a video has more than one language (Videos > Subtitles).",
-   "version": "0.1.0"
+   "id": "soft-hold",
+   "title": "Software Hold 0.2.0",
+   "summary": "0.2.0: a padlock shows in the status bar while it is locked. 0.1.1: fixes a crash when Play/Pause was held while the iPod was leaving disk mode (it now waits until the screens are back). 0.1.0: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
+   "version": "0.2.0"
   }
  ],
  "categories": [
@@ -266,6 +266,41 @@
    "source_url": "https://github.com/GCIsep/ipod-extensions"
   },
   {
+   "id": "now-playing-cover",
+   "name": "Now Playing Cover",
+   "type": "customization",
+   "version": "0.1.0",
+   "author": "Gameclash",
+   "note": "",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.80",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "Highlighting Now Playing on the main menu shows the playing song's cover above its title, artist and album, instead of a music note. Songs without a cover keep the note.",
+   "changelog": "0.1.0: the main menu's Now Playing row shows the playing song's cover instead of a music note.",
+   "file": "Extensions/now-playing-cover.rvx",
+   "bytes": 2864,
+   "sha256": "facf044715ff1bc0a08c23613e5c53673fccd01cd6ceb5be3e7f3366e76ad44a",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/now-playing-cover.rvx",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "date": "2026-12-22",
+     "changelog": "0.1.0: the main menu's Now Playing row shows the playing song's cover instead of a music note.",
+     "api": "1.80",
+     "file": "Extensions/now-playing-cover.rvx",
+     "bytes": 2864,
+     "sha256": "facf044715ff1bc0a08c23613e5c53673fccd01cd6ceb5be3e7f3366e76ad44a",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/now-playing-cover.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
    "id": "random-album",
    "name": "Random Album",
    "type": "media",
@@ -374,7 +409,7 @@
    "id": "soft-hold",
    "name": "Software Hold",
    "type": "customization",
-   "version": "0.1.1",
+   "version": "0.2.0",
    "author": "Gameclash",
    "note": "",
    "stability": "beta",
@@ -384,13 +419,23 @@
    "api": "1.80",
    "default_enabled": false,
    "requires_custom_core": false,
-   "description": "Hold Play/Pause to lock the click wheel and buttons, hold it again to unlock. For a broken Hold switch. Holding Play/Pause no longer turns the iPod off.",
-   "changelog": "0.1.1: fixes a crash when Play/Pause was held while the iPod was leaving disk mode (it now waits until the screens are back). 0.1.0: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
+   "description": "Hold Play/Pause to lock the click wheel and buttons, hold it again to unlock; a padlock shows in the status bar while locked. For a broken Hold switch. Holding Play/Pause no longer turns the iPod off.",
+   "changelog": "0.2.0: a padlock shows in the status bar while it is locked. 0.1.1: fixes a crash when Play/Pause was held while the iPod was leaving disk mode (it now waits until the screens are back). 0.1.0: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
    "file": "Extensions/soft-hold.rvx",
-   "bytes": 1784,
-   "sha256": "2569f407327d624995e28ddeb2bcb3a9b8dfddfabcdd8d83783d4ed8e93c7ea5",
+   "bytes": 2084,
+   "sha256": "3438752dd445a58191468c436e2444fd397393d3b84cd2e01d153fda085b02a1",
    "url": "https://gcisep.github.io/ipod-extensions/Extensions/soft-hold.rvx",
    "versions": [
+    {
+     "version": "0.2.0",
+     "date": "2026-12-22",
+     "changelog": "0.2.0: a padlock shows in the status bar while it is locked. 0.1.1: fixes a crash when Play/Pause was held while the iPod was leaving disk mode (it now waits until the screens are back). 0.1.0: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
+     "api": "1.80",
+     "file": "Extensions/soft-hold.rvx",
+     "bytes": 2084,
+     "sha256": "3438752dd445a58191468c436e2444fd397393d3b84cd2e01d153fda085b02a1",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/soft-hold.rvx"
+    },
     {
      "version": "0.1.1",
      "date": "2026-12-21",

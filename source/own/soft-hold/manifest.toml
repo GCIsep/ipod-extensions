@@ -1,7 +1,7 @@
 id = "soft-hold"
 name = "Software Hold"
-description = "Hold Play/Pause to lock the click wheel and buttons, hold it again to unlock. For a broken Hold switch. Holding Play/Pause no longer turns the iPod off."
-version = "0.1.1"
+description = "Hold Play/Pause to lock the click wheel and buttons, hold it again to unlock; a padlock shows in the status bar while locked. For a broken Hold switch. Holding Play/Pause no longer turns the iPod off."
+version = "0.2.0"
 author = "Gameclash"
 license = "GPL-3.0-only"
 api = "1.80"
@@ -11,3 +11,11 @@ type = "customization"
 [[module]]
 name = "main"
 trigger = "always"
+
+# PowerController's resource source, "get resource" (slot 0x64): hands out the status bar's padlock
+[[site]]
+name = "lock_resource"
+address = 0x089930D0
+kind = "vtable"
+expected = 0x082A166C
+argc = 4

@@ -10,7 +10,9 @@
  *   - While locked: every click-wheel press and wheel turn is swallowed after Apple's filter has had it (so the
  *     screen still lights up), and a short "Locked" screen shows. Remote and headphone buttons still work.
  *   - In disk mode, while it is being entered, and for SETTLE_MS after leaving it (when Apple pops every screen
- *     back to the main menu), nothing is toggled or shown: pushing our screen then crashed the iPod (0.1.0). */
+ *     back to the main menu), nothing is toggled or shown: pushing our screen then crashed the iPod (0.1.0).
+ *   - The padlock in the status bar is Apple's: PowerController hands its picture out while Apple's hold is on, and
+ *     so do we while locked (the raw site in the manifest). Apple's hold state itself stays off. */
 
 #include "osos-2.0.5.h"
 #include "rv_api.h"
@@ -22,6 +24,7 @@ static const struct rv_api *api;
 static rv_extension_handle self;
 
 static uint8_t locked;       /* the lock is on */
+static uint8_t padlock;      /* the status bar was last told this */
 static uint8_t eating_play;  /* the rest of the Play/Pause press that toggled the lock is swallowed */
 static uint8_t shown;        /* our screen is open */
 static uint8_t message;      /* 1 "Locked", 0 "Unlocked" */
@@ -32,11 +35,48 @@ static uint8_t settling;     /* just left disk mode: the screens are being rebui
 #define SHOW_MS 1500u
 #define SETTLE_MS 3000u
 
+/* PowerController's resource source (id 0x8c00, at controller + 0x48): the status bar's padlock, as Apple's code has it. */
+#define LOCK_SOURCE 0x48u
+#define LOCK_SOURCE_NOTIFY 0x58u         /* method: (source, 'Draw', property) posts "changed" to the views */
+#define TYPE_BITMAP 0x424d6170u          /* 'BMap' */
+#define TYPE_DRAW 0x44726177u            /* 'Draw' */
+#define PROPERTY_LOCK_BLACK 0x8c01u      /* on the black status bar */
+#define PROPERTY_LOCK_WHITE 0x8c02u      /* on the white one */
+#define BITMAP_LOCK_BLACK 0x0dad0141u
+#define BITMAP_LOCK_WHITE 0x0dad0142u
+
 /* Disk mode, entering it, or just out of it (RevisionOS's storage.c checks the same two App flags). */
 static int disk_busy(void)
 {
     return settling || (App && (RV_FIELD(App, App_in_disk_mode, uint8_t) ||
                                 RV_FIELD(App, App_disk_mode_requested, uint8_t)));
+}
+
+/* The views ask for the padlock again, like Apple's own refresh when the hold switch moves. */
+static void refresh_padlock(void)
+{
+    uint8_t *controller = PowerController_Get();
+    if (!controller)
+        return;
+    void *source = controller + LOCK_SOURCE;
+    void (*notify)(void *, uint32_t, uint32_t) =
+        (void (*)(void *, uint32_t, uint32_t))RV_FIELD(RV_FIELD(source, 0, const void *), LOCK_SOURCE_NOTIFY, uintptr_t);
+    notify(source, TYPE_DRAW, PROPERTY_LOCK_BLACK);
+    notify(source, TYPE_DRAW, PROPERTY_LOCK_WHITE);
+}
+
+/* A view asks PowerController's source for a resource: 1 and *out filled when there is one. */
+static uint32_t on_lock_resource(uintptr_t source, uint32_t type, uint32_t property, uintptr_t out, const void *next)
+{
+    if (locked && type == TYPE_BITMAP && (property == PROPERTY_LOCK_BLACK || property == PROPERTY_LOCK_WHITE)) {
+        void *bitmap = ResourceService_GetBitmap(
+            UI_GetResourceService(), property == PROPERTY_LOCK_BLACK ? BITMAP_LOCK_BLACK : BITMAP_LOCK_WHITE);
+        if (bitmap) {
+            *(void **)out = bitmap;
+            return 1;
+        }
+    }
+    return api->hook_next(next, source, type, property, out, 0, 0);
 }
 
 static void hide(void *arg)
@@ -56,6 +96,10 @@ static void show(void *arg)
     pending = 0;
     if (disk_busy())
         return;
+    if (padlock != locked) {
+        padlock = locked;
+        refresh_padlock();
+    }
     if (hide_timer) {
         api->timer_stop(self, hide_timer);
         hide_timer = NULL;
@@ -183,6 +227,9 @@ static uint32_t on_disk_mode_exit(const void *next)
 static void on_unload(void)
 {
     locked = 0;
+    if (padlock && !disk_busy())
+        refresh_padlock();      /* posted: the views ask again once our hook is gone */
+    padlock = 0;
     eating_play = 0;
     pending = 0;
     shown = 0;
@@ -193,6 +240,7 @@ static void on_unload(void)
 static const struct rv_hook hooks[] = {
     RV_HOOK_FILTER(RV_SITE_PowerController_FilterEvent_entry, on_filter_event),
     RV_HOOK_FILTER(RV_SITE_DiskModeExit_PopToMainScreen_call, on_disk_mode_exit),
+    RV_HOOK_FILTER(RV_RAW_SITE(0), on_lock_resource),
 };
 
 static const struct rv_screen screens[] = {

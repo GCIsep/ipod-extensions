@@ -1,0 +1,13 @@
+id = "now-playing-cover"
+name = "Now Playing Cover"
+description = "Highlighting Now Playing on the main menu shows the playing song's cover above its title, artist and album, instead of a music note. Songs without a cover keep the note."
+version = "0.1.0"
+author = "Gameclash"
+license = "GPL-3.0-only"
+api = "1.80"
+stability = "beta"
+type = "customization"
+
+[[module]]
+name = "main"
+trigger = "always"

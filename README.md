@@ -15,7 +15,7 @@ four [RepriseOS](https://github.com/RepriseOS/extensions) extensions ported to R
 | [Bass Enhancement](#bass-enhancement) | Fuller bass, clearer mids, five strengths | Tested on hardware |
 | [Sleep Timer](#sleep-timer) | Apple's sleep timer from Now Playing's menu | Tested on hardware |
 | [No Standby Clock](#no-standby-clock) | Keeps Now Playing instead of the big standby clock | Tested on hardware |
-| [Software Hold](#software-hold) | Hold Play/Pause to lock the click wheel, for a broken Hold switch | Tested on hardware |
+| [Software Hold](#software-hold) | Hold Play/Pause to lock the click wheel, for a broken Hold switch, with a padlock in the status bar | Tested on hardware |
 | [Video Resume](#video-resume) | Movies and TV episodes continue where you stopped, a Continue Watching list, Next Episode, and the screen stays lit during video | Tested on hardware |
 | [Lyrics+](#lyrics) | RevisionOS Lyrics with a timing nudge per song | Tested on hardware |
 | [Song Stats](#song-stats) | Plays, last played, date added and skips, right in Now Playing | Tested on hardware |
@@ -23,6 +23,7 @@ four [RepriseOS](https://github.com/RepriseOS/extensions) extensions ported to R
 | [Long Track Resume](#long-track-resume) | Mixes and live sets of 20 minutes or more continue where you stopped | Tested on hardware |
 | [Battery Stats](#battery-stats) | Charge, time left, drain and last full charge in Settings | Tested on hardware |
 | [Search Covers](#search-covers) | Album covers in Music > Search instead of Apple's icons | Tested on hardware |
+| [Now Playing Cover](#now-playing-cover) | The playing song's cover beside Now Playing on the main menu | Tested on hardware |
 | [Subtitle Language](#subtitle-language) | Choose which subtitles a video with several languages shows | Tested on hardware |
 | [Music Recap](#music-recap) | Your listening stats every December | **Port, latest changes not yet tested on hardware** |
 
@@ -75,6 +76,7 @@ clock. Nothing to set.
 For iPods whose Hold switch is broken.
 - **Hold Play/Pause** (about a second) to lock: "Locked" shows briefly and the click wheel and buttons are ignored.
 - **Hold Play/Pause again** to unlock.
+- While it's locked, Apple's padlock shows in the status bar.
 - While it's on, holding Play/Pause **no longer turns the iPod off**. The iPod still goes to sleep by itself when
   it's paused or idle.
 
@@ -145,6 +147,10 @@ restart doesn't lose it.
 ### Search Covers
 Songs and albums in **Music > Search** show their cover. Apple's search only draws an icon for each kind of result.
 Artists, and songs without a cover, keep the icon. Nothing to set.
+
+### Now Playing Cover
+With the highlight on **Now Playing** in the main menu, the picture on the right is the playing song's cover instead of
+Apple's music note. A song without a cover keeps the note. Nothing to set.
 
 ### Subtitle Language
 For videos with subtitles in more than one language: **Videos > Subtitles**, pick a language. It counts from the next
