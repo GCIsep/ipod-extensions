@@ -1,0 +1,19 @@
+id = "foldersync"
+name = "Folder Sync+"
+description = "Folder Sync with a safer cover list: if reading your music stops halfway, the covers it already made are kept instead of being made again. Replaces RevisionOS's Folder Sync 0.1.2."
+version = "0.1.3"
+author = "0xAu, changed by Gameclash"
+note = "Folder Sync 0.1.2 from RevisionOS, changed 2026-12-23. Adapted from IpodOS-Research"
+license = "GPL-3.0-only"
+api = "1.76"
+stability = "beta"
+type = "media"
+
+[[module]]
+name = "main"
+trigger = "always"
+
+[[asset]]
+name = "settings-foldersync"
+file = "assets/settings-foldersync.png"
+pane = "icon"

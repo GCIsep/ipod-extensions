@@ -10,16 +10,10 @@
  "custom_build_notice": "",
  "whats_new": [
   {
-   "id": "now-playing-cover",
-   "title": "Now Playing Cover 0.1.0",
-   "summary": "0.1.0: the main menu's Now Playing row shows the playing song's cover instead of a music note.",
-   "version": "0.1.0"
-  },
-  {
-   "id": "soft-hold",
-   "title": "Software Hold 0.2.0",
-   "summary": "0.2.0: a padlock shows in the status bar while it is locked. 0.1.1: fixes a crash when Play/Pause was held while the iPod was leaving disk mode (it now waits until the screens are back). 0.1.0: hold Play/Pause to lock or unlock the click wheel (for a broken Hold switch); holding Play/Pause no longer turns the iPod off.",
-   "version": "0.2.0"
+   "id": "foldersync",
+   "title": "Folder Sync+ 0.1.3",
+   "summary": "0.1.3: RevisionOS Folder Sync 0.1.2 with a safer cover list. When reading your music stopped halfway, 0.1.2 threw away the covers of every folder it had not reached yet and made them all again at the next start, which can take many minutes with a big library. This version keeps them. Songs, playlists and covers work as before. Not yet tested on a real iPod.",
+   "version": "0.1.3"
   }
  ],
  "categories": [
@@ -110,6 +104,41 @@
      "bytes": 4272,
      "sha256": "beedc504634bc3595bf1d6a16e8ac321d39986222e2bfe5796a6b9320d33fc33",
      "url": "https://gcisep.github.io/ipod-extensions/Extensions/battery-stats.rvx"
+    }
+   ],
+   "source_repo": "GCIsep/ipod-extensions",
+   "source_url": "https://github.com/GCIsep/ipod-extensions"
+  },
+  {
+   "id": "foldersync",
+   "name": "Folder Sync+",
+   "type": "media",
+   "version": "0.1.3",
+   "author": "0xAu, changed by Gameclash",
+   "note": "Folder Sync 0.1.2 from RevisionOS, changed 2026-12-23. Adapted from IpodOS-Research",
+   "stability": "beta",
+   "models": [
+    "classic7g"
+   ],
+   "api": "1.76",
+   "default_enabled": false,
+   "requires_custom_core": false,
+   "description": "Folder Sync with a safer cover list: if reading your music stops halfway, the covers it already made are kept instead of being made again. Replaces RevisionOS's Folder Sync 0.1.2.",
+   "changelog": "0.1.3: RevisionOS Folder Sync 0.1.2 with a safer cover list. When reading your music stopped halfway, 0.1.2 threw away the covers of every folder it had not reached yet and made them all again at the next start, which can take many minutes with a big library. This version keeps them. Songs, playlists and covers work as before. Not yet tested on a real iPod.",
+   "file": "Extensions/foldersync.rvx",
+   "bytes": 121336,
+   "sha256": "e68af5105c36aca32190f72a55d9ce58081ac1aa7fe444b9fcada1ffd5db7caf",
+   "url": "https://gcisep.github.io/ipod-extensions/Extensions/foldersync.rvx",
+   "versions": [
+    {
+     "version": "0.1.3",
+     "date": "2026-12-23",
+     "changelog": "0.1.3: RevisionOS Folder Sync 0.1.2 with a safer cover list. When reading your music stopped halfway, 0.1.2 threw away the covers of every folder it had not reached yet and made them all again at the next start, which can take many minutes with a big library. This version keeps them. Songs, playlists and covers work as before. Not yet tested on a real iPod.",
+     "api": "1.76",
+     "file": "Extensions/foldersync.rvx",
+     "bytes": 121336,
+     "sha256": "e68af5105c36aca32190f72a55d9ce58081ac1aa7fe444b9fcada1ffd5db7caf",
+     "url": "https://gcisep.github.io/ipod-extensions/Extensions/foldersync.rvx"
     }
    ],
    "source_repo": "GCIsep/ipod-extensions",

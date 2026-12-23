@@ -25,6 +25,7 @@ four [RepriseOS](https://github.com/RepriseOS/extensions) extensions ported to R
 | [Search Covers](#search-covers) | Album covers in Music > Search instead of Apple's icons | Tested on hardware |
 | [Now Playing Cover](#now-playing-cover) | The playing song's cover beside Now Playing on the main menu | Tested on hardware |
 | [Subtitle Language](#subtitle-language) | Choose which subtitles a video with several languages shows | Tested on hardware |
+| [Folder Sync+](#folder-sync) | RevisionOS's Folder Sync, without losing your covers when a sync goes wrong | **New version, tested in an emulator, not yet on hardware** |
 | [Music Recap](#music-recap) | Your listening stats every December | **Port, latest changes not yet tested on hardware** |
 
 ## Installing
@@ -160,6 +161,39 @@ video you open. Apple's own Subtitles setting (Videos > Settings) must be on.
 - It works with subtitle tracks inside MP4/M4V files that are marked with their language, not with subtitles that are
   part of the picture.
 
+### Folder Sync+
+**Folder Sync** is the RevisionOS extension that lets you copy music to the iPod like a USB stick. You drop songs into
+`Music` and playlists into `Playlists`, and the iPod adds them to its library by itself, covers included. Folder Sync+
+is the same extension (0.1.2) with one problem fixed.
+
+**The problem:** at every start and after every USB connection, Folder Sync reads all your music folders. If it can't
+finish, for example because it can't read one folder or runs out of memory, it throws away the covers of every folder
+it hadn't reached yet. At the next start it has to make them all again. With a big library that takes minutes, and the
+iPod looks stuck. If you restart it because you think it froze, it starts over.
+
+**What Folder Sync+ does:** it keeps the covers you already have when a sync can't finish. The next good sync picks up
+from there.
+
+| With 26 albums and one unreadable folder | Covers kept |
+|---|---|
+| Folder Sync 0.1.2 | 12 of 26 |
+| **Folder Sync+ 0.1.3** | **26 of 26** |
+
+**Is it for you?**
+- **Yes**, if you use Folder Sync, above all with hundreds of albums, or if your iPod has ever sat on the sync screen
+  for a long time remaking covers.
+- **No**, if you only sync with iTunes, Finder or Revision Manager's music sync and don't use Folder Sync.
+
+It doesn't make covers faster, and it doesn't repair whatever stopped the sync: Folder Sync's page in Settings shows
+the reason next to Status.
+
+**Installing:** it has the same name inside as the official Folder Sync, so it **replaces** it, and your songs, covers
+and settings stay. Revision Manager shows the official one first, so choose the version from **this repository**, or
+copy [`foldersync.rvx`](Extensions/foldersync.rvx) into `Revision/Extensions/` over the old one. To go back, install
+the official Folder Sync again.
+
+Changes for developers, and how it was tested: [`source/own/foldersync`](source/own/foldersync/README.md).
+
 ### Music Recap
 In **December**, Music Recap appears in the main menu: a few pages about your year on the iPod (plays, top songs,
 top artists, forgotten favourites). *(RepriseOS port.)* Changes in this version:
@@ -187,6 +221,8 @@ Music Recap has host tests: `python source/ports/music-recap/tests/run.py <Repri
 - Surround, Bass Enhancement, Sleep Timer and Music Recap: [RepriseOS extensions](https://github.com/RepriseOS/extensions)
   by the RepriseOS contributors, ported to RevisionOS here.
 - Lyrics+: built on the Lyrics extension from [RevisionOS](https://github.com/aurelian-th/ipod-things) by 0xAu.
+- Folder Sync+: Folder Sync from [RevisionOS](https://github.com/aurelian-th/ipod-things) by 0xAu, adapted there from
+  IpodOS-Research, with one fix of ours. It includes JPEG code from Rockbox and ChaN's TJpgDec.
 - Built against the RevisionOS SDK.
 
 Everything here is **GPL-3.0-only**, like the projects it comes from: see [`COPYING`](COPYING). Not made or tested
