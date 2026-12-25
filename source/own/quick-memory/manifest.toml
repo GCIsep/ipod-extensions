@@ -1,0 +1,13 @@
+id = "quick-memory"
+name = "Quick Memory"
+description = "Test: finds free memory at once instead of searching a long list each time, so menus open faster. Turn it off to go back to Apple's way."
+version = "0.1.0"
+author = "Gameclash"
+license = "GPL-3.0-only"
+api = "1.80"
+stability = "beta"
+type = "utility"
+
+[[module]]
+name = "main"
+trigger = "always"

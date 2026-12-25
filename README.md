@@ -25,6 +25,8 @@ four [RepriseOS](https://github.com/RepriseOS/extensions) extensions ported to R
 | [Search Covers](#search-covers) | Album covers in Music > Search instead of Apple's icons | Tested on hardware |
 | [Now Playing Cover](#now-playing-cover) | The playing song's cover beside Now Playing on the main menu | Tested on hardware |
 | [Subtitle Language](#subtitle-language) | Choose which subtitles a video with several languages shows | Tested on hardware |
+| [Quick Memory](#quick-memory) | Menus react sooner: free memory is found at once instead of by searching a long list | Tested on hardware |
+| [Quick Covers](#quick-covers) | For a slow Cover Flow: covers come sooner when the cover files lie in many pieces on the disk | Tested on hardware |
 | [Folder Sync+](#folder-sync) | RevisionOS's Folder Sync, without losing your covers when a sync goes wrong | **New version, tested in an emulator, not yet on hardware** |
 | [Music Recap](#music-recap) | Your listening stats every December | **Port, latest changes not yet tested on hardware** |
 
@@ -160,6 +162,37 @@ video you open. Apple's own Subtitles setting (Videos > Settings) must be on.
 - **Automatic** is Apple's choice: usually the last subtitle track in the file.
 - It works with subtitle tracks inside MP4/M4V files that are marked with their language, not with subtitles that are
   part of the picture.
+
+### Quick Memory
+Opening a menu takes hundreds of small pieces of memory. Apple's firmware keeps its free pieces in one long list and
+searches it from the start every time. Quick Memory adds an index, so the right piece is found at once. It picks the
+same piece Apple's search would: only the searching is faster.
+
+It works as soon as it's on. **Settings > General > Quick Memory** shows the speed on your iPod with and without it
+(the page measures both when you open it), and a switch to go back to Apple's way.
+
+In an emulator running the real firmware, the average delay after a button press went from 249 to 168 ms, and in
+8 million searches it never picked a different piece than Apple's code. It has been on one iPod classic 6.5G since
+23 December 2026 without a crash.
+
+### Quick Covers
+For a Cover Flow that shows grey notes for a second or more before the covers come.
+
+iTunes and sync tools can leave the cover files in thousands of pieces on the disk. To get to a cover, Apple's firmware
+goes from piece to piece, and for each one it searches the list of pieces from the start again. Twice the pieces means
+about four times the wait. Quick Covers goes through the list once and ends in the same place.
+
+**Settings > General > Quick Covers** shows how many pieces your cover file is in, the time for one jump through it
+with and without the extension, and a switch.
+
+| Cover file in (emulator, first cover to last) | Apple's way | Quick Covers |
+|---|---|---|
+| 1,586 pieces | 110 ms | 0.4 ms |
+| 3,280 pieces | 476 ms | 0.8 ms |
+
+- That is the time to **find** a cover. Reading it from the disk and drawing it take as long as before.
+- **If your file is in a few pieces**, you won't notice a difference: something else makes your Cover Flow slow.
+- It changes nothing on the disk: the pieces stay where they are.
 
 ### Folder Sync+
 **Folder Sync** is the RevisionOS extension that lets you copy music to the iPod like a USB stick. You drop songs into

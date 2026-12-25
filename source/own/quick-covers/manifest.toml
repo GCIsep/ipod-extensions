@@ -1,0 +1,13 @@
+id = "quick-covers"
+name = "Quick Covers"
+description = "For a slow Cover Flow: covers come much sooner when iTunes or a sync tool left the cover files in many pieces on the disk. Also faster jumps in long videos and songs stored that way. Settings > General > Quick Covers shows the gain on your iPod."
+version = "0.1.0"
+author = "Gameclash"
+license = "GPL-3.0-only"
+api = "1.80"
+stability = "beta"
+type = "utility"
+
+[[module]]
+name = "main"
+trigger = "always"

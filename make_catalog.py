@@ -30,9 +30,13 @@ MANIFESTS = {
     "random-album": "source/own/random-album/manifest.toml",
     "long-resume": "source/own/long-resume/manifest.toml",
     "battery-stats": "source/own/battery-stats/manifest.toml",
+    "quick-memory": "source/own/quick-memory/manifest.toml",
+    "quick-covers": "source/own/quick-covers/manifest.toml",
     "foldersync": "source/own/foldersync/manifest.toml",
 }
 CHANGELOG = {   # what's new in the current version, shown by Revision Manager
+    "quick-covers": "First version: covers come much sooner in Cover Flow when the cover files lie in many pieces on the disk (iTunes and sync tools leave them like that). Settings > General > Quick Covers shows how many pieces, the time per jump with and without it, and a switch.",
+    "quick-memory": "First version: menus open sooner, because free memory is found at once instead of by searching a long list. Settings > General > Quick Memory switches it on and off and shows how fast memory requests are with and without it.",
     "foldersync": "0.1.3: RevisionOS Folder Sync 0.1.2 with a safer cover list. When reading your music stopped halfway, 0.1.2 threw away the covers of every folder it had not reached yet and made them all again at the next start, which can take many minutes with a big library. This version keeps them. Songs, playlists and covers work as before. Not yet tested on a real iPod.",
     "song-stats": "0.4.6: in Now Playing, center-click past Shuffle and the title, artist and album lines show the song's stats (12 plays · 1 h 12 min / Played yesterday / Added 4 Mar 25 · 3 skips); center again, Menu, another song or 15 s brings the song back. Debug logs off.",
     "surround": "0.2.1: rebuilt with the editor fix from Bass Enhancement 0.2.1 (no change you can hear or see).",
@@ -71,8 +75,7 @@ PUBLIC_SKIP = {"genius",          # needs our PC side, which isn't published
                "sleep-music",     # our playlist and PC sync
                "smart-ratings",   # until tested on the iPod
                "playlist-add", "fix-list", "get-album", "sync-report",    # need our PC sync
-               "focus-timer", "calculator", "unit-converter",    # untested yet
-               "quick-memory"}    # patches Apple's memory manager: on one iPod since 2026-12-23, needs days of use first
+               "focus-timer", "calculator", "unit-converter", "playlist-covers", "split-artists"}    # untested yet
 old = {}
 if (HERE / "catalog.json").exists():
     old = {e["id"]: e for e in json.loads((HERE / "catalog.json").read_text(encoding="utf-8")).get("extensions", [])}
